@@ -1,0 +1,59 @@
+{
+  "years": [1980, 1990, 2000, 2010, 2020, 2026],
+  "note": {
+    "zh-HK": "以下為遊戲用的近似模型，不是官方統計數列。來源供背景查考；各年代數值並非由來源逐項直接摘錄。2026 年後沿用最後一期，並非預測。",
+    "en": "These are approximate gameplay assumptions, not official statistical series. Sources provide background, not direct verification of each value. After 2026 the last period is held constant, not forecast."
+  },
+  "hk": {
+    "source": "https://www.censtatd.gov.hk/en/ ; https://www.rvd.gov.hk/en/publications/ ; https://www.hkma.gov.hk/eng/key-information/press-releases/",
+    "officialReference": {
+      "label": {"zh-HK": "2024 年 5–6 月僱員每月工資中位數（港元）", "en": "Median monthly employee wage, May–June 2024 (HKD)"},
+      "value": 20500,
+      "source": "https://www.info.gov.hk/gia/general/202503/24/P2025032400381.htm",
+      "confidence": "official"
+    },
+    "metrics": {
+      "priceIncome": {"values": [6, 8, 10, 13, 19, 16], "unit": "×", "source": "RVD and C&SD background", "confidence": "modeled_estimate"},
+      "mortgage": {"values": [12, 10, 9, 3, 2.5, 4], "unit": "%", "source": "HKMA lending-rate background", "confidence": "modeled_estimate"},
+      "rentWage": {"values": [25, 28, 32, 38, 48, 45], "unit": "%", "source": "RVD and C&SD background", "confidence": "modeled_estimate"},
+      "housingAccess": {"values": [42, 40, 35, 30, 25, 24], "unit": "%", "source": "Housing Authority public housing background", "confidence": "modeled_estimate"},
+      "university": {"values": [3, 8, 18, 25, 35, 38], "unit": "%", "source": "C&SD education background", "confidence": "modeled_estimate"},
+      "youthUnemployment": {"values": [7, 6, 12, 10, 12, 10], "unit": "%", "source": "C&SD labour force background", "confidence": "modeled_estimate"},
+      "graduateLiving": {"values": [1.5, 1.5, 1.3, 1.2, 1.05, 1.05], "unit": "×", "source": "C&SD earnings background", "confidence": "modeled_estimate"},
+      "hours": {"values": [55, 52, 50, 49, 47, 46], "unit": "h", "source": "C&SD labour background", "confidence": "modeled_estimate"},
+      "security": {"values": [65, 66, 54, 60, 53, 52], "unit": "/100", "source": "C&SD labour background", "confidence": "modeled_estimate"},
+      "filial": {"values": [20, 20, 18, 15, 15, 15], "unit": "%", "source": "Household expenditure background, C&SD", "confidence": "modeled_estimate"},
+      "eldercare": {"values": [3, 3, 2, 2, 1.5, 1.3], "unit": "×", "source": "C&SD population background", "confidence": "modeled_estimate"},
+      "pension": {"values": [10, 15, 30, 65, 75, 78], "unit": "%", "source": "MPFA pension background", "confidence": "modeled_estimate"},
+      "healthRisk": {"values": [35, 32, 30, 28, 30, 32], "unit": "/100", "source": "Health Bureau expenditure background", "confidence": "modeled_estimate"},
+      "wageIndex": {"values": [25, 45, 70, 85, 100, 110], "unit": "index", "source": "C&SD earnings background", "confidence": "modeled_estimate"},
+      "priceIndex": {"values": [12, 28, 48, 60, 100, 90], "unit": "index", "source": "RVD price index background", "confidence": "modeled_estimate"}
+    }
+  },
+  "cn_urban": {
+    "source": "https://www.stats.gov.cn/english/ ; https://www.pbc.gov.cn/en/ ; https://en.moe.gov.cn/",
+    "officialReference": {
+      "label": {"zh-HK": "2024 年全國城鎮居民人均可支配收入（人民幣／年）", "en": "National urban per-capita disposable income, 2024 (RMB/year)"},
+      "value": 54188,
+      "source": "https://www.stats.gov.cn/english/PressRelease/202501/t20250124_1958443.html",
+      "confidence": "official"
+    },
+    "metrics": {
+      "priceIncome": {"values": [4, 5, 7, 12, 20, 17], "unit": "×", "source": "NBS housing and income background", "confidence": "modeled_estimate"},
+      "mortgage": {"values": [8, 9, 6, 6, 5, 3.5], "unit": "%", "source": "PBOC benchmark and LPR background", "confidence": "modeled_estimate"},
+      "rentWage": {"values": [10, 15, 22, 30, 40, 38], "unit": "%", "source": "NBS urban household background", "confidence": "modeled_estimate"},
+      "housingAccess": {"values": [65, 55, 25, 18, 15, 16], "unit": "%", "source": "NBS housing reform background", "confidence": "modeled_estimate"},
+      "university": {"values": [2, 4, 12, 27, 45, 50], "unit": "%", "source": "Ministry of Education admission background", "confidence": "modeled_estimate"},
+      "youthUnemployment": {"values": [5, 7, 10, 12, 18, 17], "unit": "%", "source": "NBS labour force background; definitions changed", "confidence": "modeled_estimate"},
+      "graduateLiving": {"values": [1.4, 1.5, 1.4, 1.25, 1.05, 1], "unit": "×", "source": "NBS urban income background", "confidence": "modeled_estimate"},
+      "hours": {"values": [48, 50, 50, 50, 52, 50], "unit": "h", "source": "NBS labour background", "confidence": "modeled_estimate"},
+      "security": {"values": [70, 55, 48, 58, 50, 48], "unit": "/100", "source": "NBS employment background", "confidence": "modeled_estimate"},
+      "filial": {"values": [18, 20, 20, 18, 18, 20], "unit": "%", "source": "NBS household background", "confidence": "modeled_estimate"},
+      "eldercare": {"values": [3, 2.5, 2, 1.5, 1, 1], "unit": "×", "source": "NBS population background; 4-2-1 family structure", "confidence": "modeled_estimate"},
+      "pension": {"values": [15, 20, 30, 55, 70, 75], "unit": "%", "source": "NBS social security background", "confidence": "modeled_estimate"},
+      "healthRisk": {"values": [45, 50, 50, 40, 35, 35], "unit": "/100", "source": "NBS health expenditure background", "confidence": "modeled_estimate"},
+      "wageIndex": {"values": [5, 10, 25, 55, 100, 110], "unit": "index", "source": "NBS urban income background", "confidence": "modeled_estimate"},
+      "priceIndex": {"values": [4, 8, 20, 55, 100, 90], "unit": "index", "source": "NBS housing background", "confidence": "modeled_estimate"}
+    }
+  }
+}
