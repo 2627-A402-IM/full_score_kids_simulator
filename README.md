@@ -21,4 +21,4 @@ npm run preview
 
 ## About the model
 
-The figures in `src/data/eraData.json` are illustrative **modeled estimates**, not official time series or claims of exact historical values. The named statistical bodies provide context for further research; each metric carries its own source description and confidence tag. Data after 2026 holds the 2026 assumptions constant and is not a forecast. Indices, probability checks and comparison cards are simplified gameplay models, not financial advice or a prediction of any individual's life.
+The gameplay series in `src/data/eraData.json` are illustrative **modeled estimates**, not official time series or claims of exact historical values. The separately labeled official 2024 reference figures link to their published sources and are not directly used in gameplay. The named statistical bodies provide context for further research; each metric carries its own source description and confidence tag. Data after 2026 holds the 2026 assumptions constant and is not a forecast. Indices, probability checks and comparison cards are simplified gameplay models, not financial advice or a prediction of any individual's life.

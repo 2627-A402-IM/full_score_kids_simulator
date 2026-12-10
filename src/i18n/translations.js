@@ -35,6 +35,7 @@ export const t = {
   timelineEmpty: { 'zh-HK': '時間開始流動後，事件會記錄在這裏。', en: 'Events will appear here as time passes.' },
   context: { 'zh-HK': '年代數據', en: 'Era in numbers' },
   estimate: { 'zh-HK': '模型估算', en: 'Model estimate' },
+  officialReference: { 'zh-HK': '官方參考數字（不直接用於遊戲計算）', en: 'Official reference (not used directly in gameplay)' },
   source: { 'zh-HK': '背景來源', en: 'Background sources' },
   priceIncome: { 'zh-HK': '樓價／年收入', en: 'Home price / annual income' },
   mortgage: { 'zh-HK': '按揭利率', en: 'Mortgage rate' },

@@ -6,6 +6,12 @@
   },
   "hk": {
     "source": "https://www.censtatd.gov.hk/en/ ; https://www.rvd.gov.hk/en/publications/ ; https://www.hkma.gov.hk/eng/key-information/press-releases/",
+    "officialReference": {
+      "label": {"zh-HK": "2024 年 5–6 月僱員每月工資中位數（港元）", "en": "Median monthly employee wage, May–June 2024 (HKD)"},
+      "value": 20500,
+      "source": "https://www.info.gov.hk/gia/general/202503/24/P2025032400381.htm",
+      "confidence": "official"
+    },
     "metrics": {
       "priceIncome": {"values": [6, 8, 10, 13, 19, 16], "unit": "×", "source": "RVD and C&SD background", "confidence": "modeled_estimate"},
       "mortgage": {"values": [12, 10, 9, 3, 2.5, 4], "unit": "%", "source": "HKMA lending-rate background", "confidence": "modeled_estimate"},
@@ -26,6 +32,12 @@
   },
   "cn_urban": {
     "source": "https://www.stats.gov.cn/english/ ; https://www.pbc.gov.cn/en/ ; https://en.moe.gov.cn/",
+    "officialReference": {
+      "label": {"zh-HK": "2024 年全國城鎮居民人均可支配收入（人民幣／年）", "en": "National urban per-capita disposable income, 2024 (RMB/year)"},
+      "value": 54188,
+      "source": "https://www.stats.gov.cn/english/PressRelease/202501/t20250124_1958443.html",
+      "confidence": "official"
+    },
     "metrics": {
       "priceIncome": {"values": [4, 5, 7, 12, 20, 17], "unit": "×", "source": "NBS housing and income background", "confidence": "modeled_estimate"},
       "mortgage": {"values": [8, 9, 6, 6, 5, 3.5], "unit": "%", "source": "PBOC benchmark and LPR background", "confidence": "modeled_estimate"},
