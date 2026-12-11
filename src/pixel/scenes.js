@@ -346,7 +346,7 @@ export function drawLifeScene(ctx, state, frame) {
  * 2. ONBOARDING DIORAMA (160 x 64)
  * Shows 1965 (left) <-> 2000 (right) across the chosen region
  */
-export function drawOnboardingScene(ctx, { region = 'hk', ownBirth = 2000 }, frame) {
+export function drawOnboardingScene(ctx, { region = 'hk', birth = 2000 }, frame) {
   const W = 160
   const H = 64
   const groundY = 48
@@ -366,7 +366,7 @@ export function drawOnboardingScene(ctx, { region = 'hk', ownBirth = 2000 }, fra
     age: 24,
     year: 1989,
     activity: 'grind',
-    mood: ownBirth === 2000 ? 'bright' : 'steady',
+    mood: birth === 1965 ? 'bright' : 'steady',
     frame,
     facing: 1,
   })
@@ -386,7 +386,7 @@ export function drawOnboardingScene(ctx, { region = 'hk', ownBirth = 2000 }, fra
     age: 24,
     year: 2024,
     activity: 'study',
-    mood: ownBirth === 1965 ? 'bright' : 'steady',
+    mood: birth === 2000 ? 'bright' : 'steady',
     frame: frame + 4,
     facing: -1,
   })
@@ -394,9 +394,9 @@ export function drawOnboardingScene(ctx, { region = 'hk', ownBirth = 2000 }, fra
 
   // Center generational bridge divider
   vline(ctx, half, 0, H, '#f6f4ee')
-  // Highlight arrow pointing toward the generation the player will live
+  // Highlight star above the generation the player selected to live
   const pulse = Math.floor(frame / 5) % 2
-  const targetX = ownBirth === 2000 ? 42 : 118
+  const targetX = birth === 1965 ? 42 : 118
   drawIcon(ctx, 'star', targetX - 2, 16 + pulse)
 }
 

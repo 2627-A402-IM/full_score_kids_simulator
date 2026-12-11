@@ -20,7 +20,7 @@ const write = (key, value) => {
 function App() {
   const [lang, setLang] = useState(() => read('between-generations-language') || 'zh-HK')
   const [region, setRegion] = useState('hk')
-  const [ownBirth, setOwnBirth] = useState(2000)
+  const [birth, setBirth] = useState(1965)
   const [run, setRun] = useState(null)
   const [saved, setSaved] = useState(() => read(STORAGE))
   const [previous, setPrevious] = useState(() => read(HISTORY))
@@ -48,8 +48,8 @@ function App() {
     }
   }, [run?.finished])
 
-  const begin = () => { setRun(newRun(region, ownBirth)); setPlaying(false) }
-  const rerollOrigin = () => setRun(current => newRun(current.region, current.ownBirth))
+  const begin = () => { setRun(newRun(region, birth)); setPlaying(false) }
+  const rerollOrigin = () => setRun(current => newRun(current.region, current.birth))
   const acceptOrigin = () => setRun(current => ({ ...current, originRevealed: true }))
   const changeFocus = (key, amount) => setRun(current => {
     const used = Object.values(current.focus).reduce((a, b) => a + b, 0)
@@ -77,10 +77,10 @@ function App() {
           <PixelCanvas
             width={160}
             height={64}
-            drawKey={`onboard-${region}-${ownBirth}`}
+            drawKey={`onboard-${region}-${birth}`}
             fps={8}
             ariaLabel={`${label(region)} 1965 - 2000`}
-            draw={(ctx, frame) => drawOnboardingScene(ctx, { region, ownBirth }, frame)}
+            draw={(ctx, frame) => drawOnboardingScene(ctx, { region, birth }, frame)}
           />
           <p className="hint">{label('dioramaCaption')}</p>
         </div>
@@ -89,7 +89,7 @@ function App() {
       <section className="setup">
         <div className="field"><p className="field-label"><span>01</span> {label('language')}</p><div className="choices"><button className={lang === 'zh-HK' ? 'selected' : ''} onClick={() => setLang('zh-HK')}>繁體中文 / 廣東話</button><button className={lang === 'en' ? 'selected' : ''} onClick={() => setLang('en')}>English</button></div></div>
         <div className="field"><p className="field-label"><span>02</span> {label('region')}</p><div className="choices"><button className={region === 'hk' ? 'selected' : ''} onClick={() => setRegion('hk')}>{label('hk')}</button><button className={region === 'cn_urban' ? 'selected' : ''} onClick={() => setRegion('cn_urban')}>{label('cn_urban')}</button></div></div>
-        <div className="field"><p className="field-label"><span>03</span> {label('generation')}</p><div className="choices"><button className={ownBirth === 1965 ? 'selected' : ''} onClick={() => setOwnBirth(1965)}>{label('parent')} <small>1965</small></button><button className={ownBirth === 2000 ? 'selected' : ''} onClick={() => setOwnBirth(2000)}>{label('child')} <small>2000</small></button></div><p className="hint">{label('swap')}</p></div>
+        <div className="field"><p className="field-label"><span>03</span> {label('generation')}</p><div className="choices"><button className={birth === 1965 ? 'selected' : ''} onClick={() => setBirth(1965)}>{label('parent')} <small>1965</small></button><button className={birth === 2000 ? 'selected' : ''} onClick={() => setBirth(2000)}>{label('child')} <small>2000</small></button></div><p className="hint">{label('swap')}</p></div>
         <button className="primary wide" onClick={begin}>{label('start')} <ArrowRight size={18}/></button>
         {saved && !saved.finished && <button className="text-button" onClick={() => { setRun(saved); setPlaying(false) }}>{label('resume')} →</button>}
       </section>

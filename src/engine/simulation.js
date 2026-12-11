@@ -69,8 +69,8 @@ export function originEffects(region, birth, origin) {
   return { initDelta, annualDelta, homeBonus }
 }
 
-export function newRun(region, ownBirth, customOrigin = null, random = Math.random) {
-  const birth = ownBirth === 1965 ? 2000 : 1965
+export function newRun(region, birth, customOrigin = null, random = Math.random) {
+  const ownBirth = birth === 1965 ? 2000 : 1965
   const origin = customOrigin || rollOrigin(region, birth, random)
   const { initDelta } = originEffects(region, birth, origin)
   const stats = applyDelta([50, 45, 70, 65, 60], initDelta)
