@@ -97,6 +97,13 @@
 .asset-actions button:hover:not(:disabled){border-color:#354d3f;background:#e8ede7}
 .asset-hint{margin:8px 0 0;font-size:11px}
 .option-btn.is-locked{opacity:.55;background:#f2f2ee}
+.child-focus-grid{display:grid;gap:8px;margin-top:14px}
+.child-focus-btn{text-align:left;background:#fbfaf6;border:1px solid #dce0d7;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.child-focus-btn strong{font-size:13px;color:#293431}
+.child-focus-btn small{font-size:11.5px;color:#748278;line-height:1.5}
+.child-focus-btn.selected{border-color:#354d3f;background:#e8ede7}
+.child-focus-btn.selected strong{color:#1f3329}
+
 
 
 

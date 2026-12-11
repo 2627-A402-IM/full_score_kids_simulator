@@ -155,7 +155,15 @@ export const t = {
   politicalLeaderRise: { 'zh-HK': '因為你在歷次關鍵時刻均走上街頭，你成為了備受矚目的政治領袖——在新冠疫情前迎來短暫的高薪與聲望。', en: 'Having marched every single time, you rose as a prominent political leader—earning a short-term salary boost and influence before the COVID-19 pandemic.' },
   nslJailed: { 'zh-HK': '二〇二〇年《國安法》實施後，你因過往的政治領袖身份被檢控入獄服刑三年，失去公職與收入，並耗去大筆訟費。', en: 'After the 2020 National Security Law took effect, your past role as a political leader led to a 3-year prison sentence, legal bills, and loss of income.' },
   nslNarrowEscape: { 'zh-HK': '二〇二〇年《國安法》實施後，你被迫退出政壇、失去政治崗位與高薪，勉強避過牢獄之災。', en: 'After the 2020 National Security Law took effect, you were forced out of politics and lost your salary, narrowly avoiding prison.' },
-  jailedBadge: { 'zh-HK': '服刑中', en: 'Incarcerated' }
+  jailedBadge: { 'zh-HK': '服刑中', en: 'Incarcerated' },
+  childFocusTitle: { 'zh-HK': '童年生活重心', en: 'Childhood focus' },
+  childFocusHelp: { 'zh-HK': '十六歲前尚未需要分配成人精力，只需決定童年的生活步調。', en: 'Before age 16, simply choose how you spend your childhood.' },
+  child_study: { 'zh-HK': '努力讀書', en: 'Study hard' },
+  child_study_desc: { 'zh-HK': '累積學業底子與升學機會，但較早承受壓力。', en: 'Builds academic foundation, with earlier stress.' },
+  child_play: { 'zh-HK': '輕鬆玩樂', en: 'Play & enjoy childhood' },
+  child_play_desc: { 'zh-HK': '守住身心健康與快樂童年，與家人關係融洽。', en: 'Protects health, mental space, and family warmth.' },
+  child_help: { 'zh-HK': '幫補家計', en: 'Help support the household' },
+  child_help_desc: { 'zh-HK': '1965 年代限定：放學幫屋企穿膠花或做家務，添少許家用與家庭感情。', en: '1965 cohort only: help with home piecework/chores to ease household strain.' }
 }
 
 export const shocks = [

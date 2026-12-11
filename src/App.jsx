@@ -3,7 +3,7 @@ import { ArrowRight, Pause, Play, RotateCcw, Minus, Plus, Copy } from 'lucide-re
 import eraData from './data/eraData.json'
 import { t, remarks } from './i18n/translations'
 import {
-  activeTraits, advance, choose, focusKeys, metricsAt, moveLiquidToInvest, netWorth,
+  activeTraits, advance, childFocusKeys, choose, focusKeys, metricsAt, moveLiquidToInvest, netWorth,
   newRun, resolveOrigin, selectJob, setAssetStrategy, spendCashToUpskill, statKeys, withdrawToLiquid
 } from './engine/simulation'
 import { getAvailableJobs } from './data/careerData'
@@ -155,7 +155,26 @@ function App() {
             </div>
           </section>
         )}
-        <section className="panel stats"><div className="section-title"><h2>{label('focus')}</h2><span>01</span></div><p className="hint">{label('focusHelp')}</p><div className="focus-list">{focusKeys.map(key => <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{run.focus[key]}</strong><button aria-label={`${label(key)} +`} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>)}</div></section>
+        {run.age < 16 ? (
+          <section className="panel stats">
+            <div className="section-title"><h2>{label('childFocusTitle')}</h2><span>01</span></div>
+            <p className="hint">{label('childFocusHelp')}</p>
+            <div className="child-focus-grid">
+              {childFocusKeys(run.birth).map(mode => (
+                <button
+                  key={mode}
+                  className={`child-focus-btn ${(run.childFocus || 'play') === mode ? 'selected' : ''}`}
+                  onClick={() => setRun(current => ({ ...current, childFocus: mode }))}
+                >
+                  <strong>{label(`child_${mode}`)}</strong>
+                  <small>{label(`child_${mode}_desc`)}</small>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="panel stats"><div className="section-title"><h2>{label('focus')}</h2><span>01</span></div><p className="hint">{label('focusHelp')}</p><div className="focus-list">{focusKeys.map(key => <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{run.focus[key]}</strong><button aria-label={`${label(key)} +`} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>)}</div></section>
+        )}
         <section className="panel timeline"><div className="section-title"><h2>{label('timeline')}</h2><span>02</span></div>{run.log.length ? run.log.map((entry, index) => <div className={`log-entry ${entry.echo ? 'is-echo' : ''}`} key={index}><time>{entry.year}</time><p>{entry.echo && <span className="echo-pill">{label('echoTag')}</span>}{text(entry.text)}</p></div>) : <p className="hint">{label('timelineEmpty')}</p>}</section>
       </div><aside>
         <AssetsPanel

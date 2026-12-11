@@ -9,6 +9,16 @@ export const statKeys = ['finances', 'career', 'health', 'mental', 'bond']
 export const focusKeys = ['grind', 'study', 'save', 'family', 'rest']
 export const originKeys = ['economy', 'structure', 'parenting', 'belief']
 
+export function childFocusKeys(birth) {
+  return birth === 1965 ? ['study', 'play', 'help'] : ['study', 'play']
+}
+
+const childFocusEffects = {
+  study: [0, 1.1, -0.2, -0.45, 0],
+  play: [0, -0.2, 0.85, 0.95, 0.45],
+  help: [0.85, -0.2, -0.3, -0.3, 0.75],
+}
+
 const focusEffects = {
   grind: [2, 1, -1.5, -2, -0.5],
   study: [-1, 2, -0.5, -1.5, 0],
@@ -88,7 +98,8 @@ export function newRun(region, birth, customOrigin = null, random = Math.random)
     metLove: false, metBestFriend: false,
     cash, investments: 0, propertyValue: 0, assetStrategy: 'deposit',
     traits: [], scheduledEvents: [], choicesHistory: [], triggeredEvents: [],
-    focus: { grind: 0, study: 1, save: 0, family: 1, rest: 1 },
+    childFocus: 'play',
+    focus: { grind: 1, study: 1, save: 0, family: 0, rest: 1 },
     log: [{ year: birth, text: t.bornLog }], owned: false, careYears: 0, lowestMental: stats[3], burnoutYear: birth,
     pending: null, milestone: false, finished: false
   }
@@ -193,8 +204,16 @@ export function advance(run, random = Math.random) {
   let inJailUntilAge = run.inJailUntilAge || 0
   const inJail = inJailUntilAge > 0 && age < inJailUntilAge
 
-  for (const key of focusKeys) {
-    stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key] * scale))
+  if (isChild) {
+    const cFocus = run.childFocus && childFocusKeys(run.birth).includes(run.childFocus) ? run.childFocus : 'play'
+    stats = applyDelta(stats, childFocusEffects[cFocus])
+    if (cFocus === 'help') {
+      cash = round1(cash + 0.25)
+    }
+  } else {
+    for (const key of focusKeys) {
+      stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key]))
+    }
   }
   if (run.origin) {
     const { annualDelta } = originEffects(run.region, run.birth, run.origin)

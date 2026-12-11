@@ -6,7 +6,11 @@ import { getDominantFocus, getLifeStage, getMood } from '../pixel/sprites'
 export function LifeStage({ run, lang, label, text }) {
   const year = run.birth + run.age
   const stage = getLifeStage(run.age)
-  const activity = getDominantFocus(run.focus)
+  const isChild = run.age < 16
+  const childMode = run.childFocus || 'play'
+  const activity = isChild
+    ? (childMode === 'study' ? 'study' : childMode === 'help' ? 'family' : 'rest')
+    : getDominantFocus(run.focus)
   const mood = getMood(run.stats)
   const shock = isShockYear(run.region, year)
 
@@ -39,6 +43,9 @@ export function LifeStage({ run, lang, label, text }) {
   // Trigger live redraw only on major life stage transitions, ownership change, or shock years
   const drawKey = `${run.region}-${run.birth}-${stage}-${run.owned ? 'own' : 'rent'}-${shock ? year : 'calm'}`
   const latestLog = run.log[0]
+  const activeFocusForScene = isChild
+    ? { grind: 0, study: childMode === 'study' ? 1 : 0, save: 0, family: childMode === 'help' ? 1 : 0, rest: childMode === 'play' ? 1 : 0 }
+    : run.focus
 
   return (
     <section className="panel stage-panel">
@@ -69,7 +76,7 @@ export function LifeStage({ run, lang, label, text }) {
                 age: run.age,
                 year,
                 stats: run.stats,
-                focus: run.focus,
+                focus: activeFocusForScene,
                 owned: run.owned,
                 particles: particlesRef.current,
               },
@@ -78,7 +85,7 @@ export function LifeStage({ run, lang, label, text }) {
           }}
         />
         <div className="stage-badges">
-          <span className="badge">{label(activity)}</span>
+          <span className="badge">{isChild ? label(`child_${childMode}`) : label(activity)}</span>
           <span className={`badge mood-${mood}`}>{label(`mood_${mood}`)}</span>
           <span className={`badge ${run.owned ? 'badge-owned' : ''}`}>
             {label(run.owned ? 'housingOwned' : 'housingRent')}
