@@ -115,7 +115,12 @@ export const t = {
   originPanel: { 'zh-HK': '出身背景', en: 'Family origin' },
   showOriginRef: { 'zh-HK': '機率依據與來源 ↓', en: 'Probability sources ↓' },
   hideOriginRef: { 'zh-HK': '收起來源 ↑', en: 'Hide sources ↑' },
-  originSummaryLabel: { 'zh-HK': '出身起點', en: 'Born into' }
+  originSummaryLabel: { 'zh-HK': '出身起點', en: 'Born into' },
+  activePaths: { 'zh-HK': '選擇帶來的持續影響', en: 'Active paths from your choices' },
+  echoTag: { 'zh-HK': '因果迴響', en: 'Echo of past choice' },
+  turningPoints: { 'zh-HK': '改變這段人生的關鍵選擇', en: 'Turning points that shaped this life' },
+  ongoing: { 'zh-HK': '長期', en: 'Ongoing' },
+  yearsLeft: { 'zh-HK': '年', en: 'yrs' }
 }
 
 export const shocks = [

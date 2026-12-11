@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Pause, Play, RotateCcw, Minus, Plus, Copy } from 'lucide-react'
 import eraData from './data/eraData.json'
 import { t, remarks } from './i18n/translations'
-import { advance, choose, focusKeys, metricsAt, newRun, resolveOrigin, statKeys } from './engine/simulation'
+import { activeTraits, advance, choose, focusKeys, metricsAt, newRun, resolveOrigin, statKeys } from './engine/simulation'
 import { PixelCanvas } from './components/PixelCanvas'
 import { LifeStage } from './components/LifeStage'
 import { OriginPanel, OriginRevealModal } from './components/OriginCard'
@@ -57,8 +57,9 @@ function App() {
     return { ...current, focus: { ...current.focus, [key]: current.focus[key] + amount } }
   })
   const completeMilestone = () => setRun(current => ({ ...current, milestone: false, finished: current.age >= 65 }))
-  const respond = (labelKey, delta) => setRun(current => choose(current, { label: t[labelKey], delta }))
+  const respond = (labelKey, delta, trait) => setRun(current => choose(current, { label: t[labelKey], delta, trait }))
   const currentMetrics = run && metricsAt(run.region, run.birth + run.age)
+  const currentPaths = run ? activeTraits(run) : []
   const resolvedOrigin = run?.origin ? resolveOrigin(run.region, run.birth, run.origin) : null
   const originLine = resolvedOrigin ? `${label('originSummaryLabel')}: ${resolvedOrigin.map(r => text(r.option.label)).join(' · ')}` : ''
   const summary = run && `${label('report')} · ${label(run.region)} · ${run.birth}${originLine ? `\n${originLine}` : ''}\n${label(run.owned ? 'owned' : 'notOwned')} · ${label('burnout')}: ${run.burnoutYear} · ${label('caregiving')}: ${run.careYears}\n${label('priceIncome')}: ${metricsAt(run.region, run.birth + 25).priceIncome.value}× (${label('estimate')})\n${run.region === 'hk' ? 'https://www.rvd.gov.hk/en/publications/' : 'https://www.stats.gov.cn/english/'}\n${label(run.ownBirth === 1965 ? 'askChild' : 'askParent')}`
@@ -108,6 +109,19 @@ function App() {
       </div>
       {originLine && <p className="report-origin-line">{originLine}</p>}
       <div className="report-grid"><div><span>01</span><strong>{label(run.owned ? 'owned' : 'notOwned')}</strong></div><div><span>02</span><strong>{run.burnoutYear}</strong><p>{label('burnout')}</p></div><div><span>03</span><strong>{run.careYears}</strong><p>{label('caregiving')}</p></div></div>
+      {run.choicesHistory?.length > 0 && (
+        <section className="report-turning-points">
+          <p className="eyebrow">{label('turningPoints')}</p>
+          <div className="turning-list">
+            {run.choicesHistory.map((item, idx) => (
+              <div className="turning-row" key={idx}>
+                <time>{item.year} ({item.age})</time>
+                <div><strong>{text(item.label)}</strong><span>{text(item.traitLabel)}</span></div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="report-section"><p className="eyebrow">{label('pressure')}</p><h2>{metricsAt(run.region, run.birth + 25).priceIncome.value}×</h2><p>{label('pressureText')} <span className="muted">{label('estimate')}</span></p><a href={run.region === 'hk' ? 'https://www.rvd.gov.hk/en/publications/' : 'https://www.stats.gov.cn/english/'} target="_blank" rel="noreferrer">{label('source')} ↗</a></section>
       <section className="quote-section"><p className="eyebrow">{label('question')}</p><blockquote>{label(run.ownBirth === 1965 ? 'askChild' : 'askParent')}</blockquote></section>
       {previous && <p className="hint">{label('previous')}: {label(previous.region)} · {previous.birth} · {label(previous.owned ? 'owned' : 'notOwned')} · {label('caregiving')}: {previous.careYears}</p>}
@@ -116,8 +130,24 @@ function App() {
       <section className="game-heading"><div><p className="eyebrow">{label(run.region)} / {run.birth} {label('born')}</p><h1>{run.birth + run.age}<span className="age"> / {run.age} {label('age')}</span></h1></div><div className="controls"><button className="primary" onClick={() => setPlaying(!playing)} disabled={!!run.pending || run.milestone || run.originRevealed === false}>{playing ? <Pause size={16}/> : <Play size={16}/>} {label(playing ? 'pause' : 'play')}</button><button className="secondary" onClick={() => setRun(current => advance(current))} disabled={!!run.pending || run.milestone || run.originRevealed === false}>{label('next')} →</button><div className="speeds">{[1, 2, 4].map(n => <button key={n} className={speed === n ? 'active' : ''} onClick={() => setSpeed(n)}>{n}×</button>)}</div></div></section>
       <div className="game-grid"><div className="main-column">
         <LifeStage run={run} lang={lang} label={label} text={text} />
+        {currentPaths.length > 0 && (
+          <section className="panel paths-panel">
+            <div className="section-title"><h2>{label('activePaths')}</h2><span>{currentPaths.length}</span></div>
+            <div className="paths-list">
+              {currentPaths.map(tr => (
+                <div className="path-card" key={tr.id}>
+                  <div className="path-card-head">
+                    <strong>{text(tr.label)}</strong>
+                    <em>{tr.expiresAge ? `${tr.expiresAge - run.age} ${label('yearsLeft')}` : label('ongoing')}</em>
+                  </div>
+                  <p>{text(tr.effectText)}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="panel stats"><div className="section-title"><h2>{label('focus')}</h2><span>01</span></div><p className="hint">{label('focusHelp')}</p><div className="focus-list">{focusKeys.map(key => <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{run.focus[key]}</strong><button aria-label={`${label(key)} +`} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>)}</div></section>
-        <section className="panel timeline"><div className="section-title"><h2>{label('timeline')}</h2><span>02</span></div>{run.log.length ? run.log.map((entry, index) => <div className="log-entry" key={index}><time>{entry.year}</time><p>{text(entry.text)}</p></div>) : <p className="hint">{label('timelineEmpty')}</p>}</section>
+        <section className="panel timeline"><div className="section-title"><h2>{label('timeline')}</h2><span>02</span></div>{run.log.length ? run.log.map((entry, index) => <div className={`log-entry ${entry.echo ? 'is-echo' : ''}`} key={index}><time>{entry.year}</time><p>{entry.echo && <span className="echo-pill">{label('echoTag')}</span>}{text(entry.text)}</p></div>) : <p className="hint">{label('timelineEmpty')}</p>}</section>
       </div><aside>
         <OriginPanel run={run} label={label} text={text} />
         <section className="panel stat-panel"><div className="section-title"><h2>{lang === 'zh-HK' ? '生活狀態' : 'Life indicators'}</h2><span>03</span></div>{statKeys.map((key, index) => <div className="stat" key={key}><div><span>{label(key)}</span><b>{Math.round(run.stats[index])}</b></div><div className="bar"><i style={{ width: `${run.stats[index]}%` }}/></div></div>)}<p className="hint">{label('bandwidth')}</p></section>
@@ -140,7 +170,15 @@ function App() {
           </div>
           <h2 id="modal-title">{text(run.pending.card.title)}</h2>
           <p>{text(run.pending.card.text)}</p>
-          <div className="modal-options">{run.pending.card.options.map((option, i) => <button key={i} onClick={() => setRun(current => choose(current, option))}>{text(option.label)} <ArrowRight size={16}/></button>)}</div>
+          <div className="modal-options">{run.pending.card.options.map((option, i) => (
+            <button key={i} className="option-btn" onClick={() => setRun(current => choose(current, option))}>
+              <span>
+                <strong>{text(option.label)}</strong>
+                {option.trait?.effectText && <small>{text(option.trait.effectText)}</small>}
+              </span>
+              <ArrowRight size={16}/>
+            </button>
+          ))}</div>
         </> : run.pending?.type === 'remark' ? <>
           <p className="eyebrow">{label('misunderstanding')}</p>
           <div className="modal-art">
@@ -154,7 +192,11 @@ function App() {
             />
           </div>
           <h2 id="modal-title" className="remark">{text(remarks[run.birth])}</h2>
-          <div className="modal-options"><button onClick={() => respond('swallow', [0, 0, 0, -4, 1])}>{label('swallow')} <ArrowRight size={16}/></button><button onClick={() => respond('argue', [0, 0, 0, -2, -5])}>{label('argue')} <ArrowRight size={16}/></button><button onClick={() => respond('explain', [0, 0, 0, -3, 3])}>{label('explain')} <ArrowRight size={16}/></button></div>
+          <div className="modal-options">
+            <button className="option-btn" onClick={() => respond('swallow', [0, 0, 0, -4, 1], { id: 'remark_style', label: { 'zh-HK': '隱忍吞聲', en: 'Silent endurance' }, effectText: { 'zh-HK': '維持表面和氣，但未來6年持續累積內耗', en: 'Keeps peace, quietly drains mental space for 6 yrs' }, annualDelta: [0, 0, 0, -0.35, 0.25], duration: 6 })}><span><strong>{label('swallow')}</strong><small>{lang === 'zh-HK' ? '維持表面和氣，但容易累積長期內耗' : 'Keeps surface peace, quietly drains mental space'}</small></span><ArrowRight size={16}/></button>
+            <button className="option-btn" onClick={() => respond('argue', [0, 0, 0, -2, -5], { id: 'remark_style', label: { 'zh-HK': '正面據理力爭', en: 'Stood your ground' }, effectText: { 'zh-HK': '守住心理界線，但未來6年家庭關係較疏離', en: 'Protects mental boundaries, cools family bond for 6 yrs' }, annualDelta: [0, 0, 0, 0.25, -0.35], duration: 6 })}><span><strong>{label('argue')}</strong><small>{lang === 'zh-HK' ? '守住心理界線，但未來幾年家庭距離拉遠' : 'Protects boundaries, widens family distance for years'}</small></span><ArrowRight size={16}/></button>
+            <button className="option-btn" onClick={() => respond('explain', [0, 0, 0, -3, 3], { id: 'remark_style', label: { 'zh-HK': '耐心跨代溝通', en: 'Patient dialogue' }, effectText: { 'zh-HK': '當下費神，但未來6年持續修復家庭關係', en: 'Tiring now, steadily strengthens family bond for 6 yrs' }, annualDelta: [0, 0, 0, 0.1, 0.4], duration: 6 })}><span><strong>{label('explain')}</strong><small>{lang === 'zh-HK' ? '當下費神，但未來幾年持續修復彼此理解' : 'Tiring now, steadily builds understanding over time'}</small></span><ArrowRight size={16}/></button>
+          </div>
         </> : <>
           <p className="eyebrow">{label('reality')} / {run.age} {label('age')}</p>
           <div className="modal-art">

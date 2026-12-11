@@ -1,26 +1,813 @@
 [
-  {"region":"hk","birth":1965,"age":17,"title":{"zh-HK":"會考之後","en":"After the HKCEE"},"text":{"zh-HK":"大學學額稀少。一次考試決定不了你的能力，卻限制了下一步。","en":"University places are scarce. One exam cannot measure your ability, but it narrows your next step."},"options":[{"label":{"zh-HK":"重考，同時兼職","en":"Retake exams while working"},"delta":[-4,6,-3,-5,0]},{"label":{"zh-HK":"先做學徒","en":"Start an apprenticeship"},"delta":[4,2,-3,0,-2]}]},
-  {"region":"hk","birth":1965,"age":22,"title":{"zh-HK":"每月家用","en":"The monthly family allowance"},"text":{"zh-HK":"弟妹仍在讀書。你的人工也是全家的緩衝。","en":"Your younger siblings are still studying. Your wages are the household's buffer too."},"options":[{"label":{"zh-HK":"多交家用","en":"Contribute more 家用 (family allowance)"},"delta":[-6,0,-2,-2,6]},{"label":{"zh-HK":"留下錢進修","en":"Keep money for training"},"delta":[-2,5,0,-2,-5]}]},
-  {"region":"hk","birth":1965,"age":28,"title":{"zh-HK":"公屋輪候","en":"Waiting for public housing"},"text":{"zh-HK":"輪候時間不確定，私樓租金卻每月要付。","en":"The wait is uncertain, but private rent is due every month."},"options":[{"label":{"zh-HK":"與家人擠住等候","en":"Crowd in with family and wait"},"delta":[4,0,-2,-4,-2]},{"label":{"zh-HK":"租一個小單位","en":"Rent a small flat"},"delta":[-6,0,0,3,2]}]},
-  {"region":"hk","birth":1965,"age":32,"title":{"zh-HK":"一九九七年置業","en":"Buying in 1997"},"text":{"zh-HK":"樓價高企。金融風暴後，負資產可能令按揭高於樓價。","en":"Prices are high. After the Asian financial crisis, negative equity can leave a mortgage larger than the flat's value."},"options":[{"label":{"zh-HK":"承擔按揭風險","en":"Take on mortgage risk"},"delta":[-8,0,0,-6,2],"homeChance":0.55},{"label":{"zh-HK":"繼續租住","en":"Keep renting"},"delta":[-3,0,0,2,-2]}]},
-  {"region":"hk","birth":1965,"age":38,"title":{"zh-HK":"沙士下的工作","en":"Work during SARS"},"text":{"zh-HK":"二〇〇三年，生計與感染風險同時迫近。","en":"In 2003, the risk of infection and the need for income arrive together."},"options":[{"label":{"zh-HK":"繼續上班","en":"Keep working"},"delta":[4,2,-6,-4,-2]},{"label":{"zh-HK":"減少工作","en":"Cut back work"},"delta":[-6,-3,2,1,3]}]},
-  {"region":"hk","birth":1965,"age":55,"title":{"zh-HK":"退休與照顧","en":"Retirement and care"},"text":{"zh-HK":"強積金未必足夠；長者也需要陪診。","en":"MPF retirement savings may not be enough, and an older relative needs medical visits."},"options":[{"label":{"zh-HK":"減工照顧家人","en":"Work less to provide care"},"delta":[-6,-3,-2,-3,6],"care":1},{"label":{"zh-HK":"繼續全職","en":"Stay full-time"},"delta":[5,1,-3,-4,-4]}]},
-  {"region":"hk","birth":2000,"age":17,"title":{"zh-HK":"文憑試的選擇","en":"Choosing after the DSE"},"text":{"zh-HK":"大學學位較普遍，但升學和補習也有成本。","en":"Degrees are more common, but education and exam preparation still cost money."},"options":[{"label":{"zh-HK":"投入升學","en":"Invest in further study"},"delta":[-5,6,-2,-5,0]},{"label":{"zh-HK":"先工作","en":"Enter work first"},"delta":[4,1,-2,0,-2]}]},
-  {"region":"hk","birth":2000,"age":22,"title":{"zh-HK":"第一份工","en":"The first job"},"text":{"zh-HK":"學位不保證高薪，入職人工追不上生活成本。","en":"A degree does not guarantee a high salary; entry pay struggles to keep up with living costs."},"options":[{"label":{"zh-HK":"接受長工時職位","en":"Accept the long-hours role"},"delta":[4,4,-5,-6,-2]},{"label":{"zh-HK":"等待較合適的工作","en":"Wait for a better fit"},"delta":[-5,-2,1,2,-1]}]},
-  {"region":"hk","birth":2000,"age":28,"title":{"zh-HK":"留家還是租房","en":"Stay home or rent"},"text":{"zh-HK":"納米樓租金高，留在家中則缺少私人空間。","en":"A nano-flat is expensive; staying with parents leaves little private space."},"options":[{"label":{"zh-HK":"留在家中儲錢","en":"Stay home and save"},"delta":[5,0,0,-4,-2]},{"label":{"zh-HK":"租小單位","en":"Rent a tiny flat"},"delta":[-7,0,0,3,1]}]},
-  {"region":"hk","birth":2000,"age":35,"title":{"zh-HK":"上車門檻","en":"The ownership threshold"},"text":{"zh-HK":"首期與按揭利率令置業不只取決於努力。","en":"The deposit and mortgage rate make homeownership about more than effort."},"options":[{"label":{"zh-HK":"盡力湊首期","en":"Stretch for a deposit"},"delta":[-7,0,-2,-6,0],"homeChance":0.25},{"label":{"zh-HK":"保留流動資金","en":"Keep a cash buffer"},"delta":[2,0,0,2,-2]}]},
-  {"region":"hk","birth":2000,"age":45,"title":{"zh-HK":"工作與陪診","en":"Work and hospital visits"},"text":{"zh-HK":"事業高峰與父母的醫療需要碰在一起。","en":"Peak career demands coincide with your parents' medical needs."},"options":[{"label":{"zh-HK":"調整工作照顧父母","en":"Adjust work to care for parents"},"delta":[-4,-4,-2,-3,6],"care":1},{"label":{"zh-HK":"支付外間照顧","en":"Pay for outside care"},"delta":[-7,1,0,-2,2],"care":1}]},
-  {"region":"hk","birth":2000,"age":55,"title":{"zh-HK":"再培訓","en":"Retraining"},"text":{"zh-HK":"行業轉型，重新學習需要時間，也需要休息。","en":"The industry is changing. Retraining takes time, as does recovery."},"options":[{"label":{"zh-HK":"報讀課程","en":"Take a course"},"delta":[-4,5,-2,-4,0]},{"label":{"zh-HK":"保留體力","en":"Preserve your energy"},"delta":[-2,-3,4,3,0]}]},
-  {"region":"cn_urban","birth":1965,"age":17,"title":{"zh-HK":"高考與學額","en":"Gaokao and scarce places"},"text":{"zh-HK":"高考競爭激烈；大學學額遠少於考生。","en":"The Gaokao university entrance exam is intensely competitive; places are scarce."},"options":[{"label":{"zh-HK":"再準備一年","en":"Prepare for another year"},"delta":[-4,6,-2,-5,-1]},{"label":{"zh-HK":"開始工作","en":"Start working"},"delta":[4,1,-3,0,-1]}]},
-  {"region":"cn_urban","birth":1965,"age":22,"title":{"zh-HK":"離鄉工作","en":"Leaving home for work"},"text":{"zh-HK":"沿海城市有工廠職位，但沒有本地戶口，公共服務較難取得。","en":"Coastal factories offer work, but without local hukou (household registration), services are harder to access."},"options":[{"label":{"zh-HK":"到沿海工作","en":"Move to the coast"},"delta":[5,3,-5,-4,-4]},{"label":{"zh-HK":"留在家鄉","en":"Stay in your hometown"},"delta":[-3,-2,1,1,4]}]},
-  {"region":"cn_urban","birth":1965,"age":30,"title":{"zh-HK":"國企下崗","en":"SOE layoffs"},"text":{"zh-HK":"九十年代國企重組，穩定工作與附帶福利不再有保障。","en":"In the 1990s, state-owned enterprise restructuring puts stable work and benefits at risk."},"options":[{"label":{"zh-HK":"自費學新技能","en":"Pay to retrain"},"delta":[-5,5,-2,-4,0]},{"label":{"zh-HK":"接受臨時工作","en":"Take casual work"},"delta":[2,-2,-4,-4,0]}]},
-  {"region":"cn_urban","birth":1965,"age":35,"title":{"zh-HK":"房改後","en":"After housing reform"},"text":{"zh-HK":"單位分房逐漸讓位給商品房；買房需要新的家庭儲蓄。","en":"Work-unit housing allocation gives way to commercial housing; buying requires new family savings."},"options":[{"label":{"zh-HK":"借錢買房","en":"Borrow to buy"},"delta":[-7,0,0,-5,1],"homeChance":0.5},{"label":{"zh-HK":"繼續租住","en":"Keep renting"},"delta":[-3,0,0,1,-2]}]},
-  {"region":"cn_urban","birth":1965,"age":45,"title":{"zh-HK":"孩子的教育","en":"A child's education"},"text":{"zh-HK":"教育支出上升，家庭保障仍然有限。","en":"Education costs are rising while the household safety net remains limited."},"options":[{"label":{"zh-HK":"支付額外教育費","en":"Pay for extra education"},"delta":[-7,0,-2,-3,4],"care":1},{"label":{"zh-HK":"保留應急儲蓄","en":"Keep an emergency fund"},"delta":[3,0,0,1,-4]}]},
-  {"region":"cn_urban","birth":1965,"age":55,"title":{"zh-HK":"父母的醫藥費","en":"Parents' medical bills"},"text":{"zh-HK":"退休保障有所擴大，但自付醫療費仍可能壓倒儲蓄。","en":"Pension coverage has expanded, but out-of-pocket care can still overwhelm savings."},"options":[{"label":{"zh-HK":"承擔費用並照顧","en":"Pay and provide care"},"delta":[-7,0,-3,-4,6],"care":1},{"label":{"zh-HK":"與親屬分擔","en":"Share responsibility with relatives"},"delta":[-3,0,0,-1,1],"care":1}]},
-  {"region":"cn_urban","birth":2000,"age":17,"title":{"zh-HK":"高考之後","en":"After the Gaokao"},"text":{"zh-HK":"擴招增加了機會，也令學歷競爭延長。","en":"University expansion creates opportunities, but also prolongs credential competition."},"options":[{"label":{"zh-HK":"投入大學教育","en":"Invest in university"},"delta":[-5,6,-2,-5,0]},{"label":{"zh-HK":"選擇職業訓練","en":"Choose vocational training"},"delta":[-2,3,-2,0,-1]}]},
-  {"region":"cn_urban","birth":2000,"age":22,"title":{"zh-HK":"考研、考公，還是工作","en":"Further exams or work"},"text":{"zh-HK":"研究生與公務員考試競爭激烈，準備期也有機會成本。","en":"Postgraduate and civil-service exams are competitive, and preparation has an opportunity cost."},"options":[{"label":{"zh-HK":"全力備考","en":"Prepare full-time"},"delta":[-6,5,-2,-6,-1]},{"label":{"zh-HK":"接受入門工作","en":"Take an entry-level job"},"delta":[3,2,-3,-3,-1]}]},
-  {"region":"cn_urban","birth":2000,"age":28,"title":{"zh-HK":"九九六還是回家鄉","en":"996 or return home"},"text":{"zh-HK":"一線城市薪酬較高，九九六工時卻侵蝕健康；回家鄉的機會也較少。","en":"A Tier-1 city pays more, but 996 (9am–9pm, six days) erodes health. Home offers fewer opportunities."},"options":[{"label":{"zh-HK":"留在一線城市","en":"Stay in the Tier-1 city"},"delta":[5,4,-7,-7,-2]},{"label":{"zh-HK":"回到較小城市","en":"Return to a smaller city"},"delta":[-4,-3,3,3,3]}]},
-  {"region":"cn_urban","birth":2000,"age":35,"title":{"zh-HK":"房貸與儲蓄","en":"Mortgage or savings"},"text":{"zh-HK":"房地產調整不代表首期風險消失。","en":"A property downturn does not eliminate the risk of a large deposit."},"options":[{"label":{"zh-HK":"買入小單位","en":"Buy a small flat"},"delta":[-7,0,0,-5,1],"homeChance":0.3},{"label":{"zh-HK":"繼續租住","en":"Continue renting"},"delta":[-4,0,0,1,-1]}]},
-  {"region":"cn_urban","birth":2000,"age":45,"title":{"zh-HK":"四二一家庭","en":"The 4-2-1 family"},"text":{"zh-HK":"一名獨生子女可能要協調兩名父母及四名祖父母的照顧。","en":"One only child may coordinate care for two parents and four grandparents: the 4-2-1 structure."},"options":[{"label":{"zh-HK":"減工親自照顧","en":"Reduce work to provide care"},"delta":[-6,-4,-3,-4,6],"care":1},{"label":{"zh-HK":"支付外間照顧","en":"Pay for outside care"},"delta":[-8,0,0,-3,2],"care":1}]},
-  {"region":"cn_urban","birth":2000,"age":55,"title":{"zh-HK":"產業轉型","en":"Industry restructuring"},"text":{"zh-HK":"職位變化與退休儲備同時帶來壓力。","en":"Changing jobs and the need for retirement savings create pressure at the same time."},"options":[{"label":{"zh-HK":"再培訓","en":"Retrain"},"delta":[-4,5,-2,-4,0]},{"label":{"zh-HK":"降低工時","en":"Reduce hours"},"delta":[-4,-3,4,3,1]}]}
+  {
+    "region": "hk", "birth": 1965, "age": 17,
+    "title": { "zh-HK": "會考之後", "en": "After the HKCEE" },
+    "text": { "zh-HK": "大學學額稀少。一次考試決定不了你的能力，卻限制了下一步。", "en": "University places are scarce. One exam cannot measure your ability, but it narrows your next step." },
+    "options": [
+      {
+        "label": { "zh-HK": "重考，同時兼職", "en": "Retake exams while working" },
+        "delta": [-4, 6, -3, -5, 0],
+        "trait": {
+          "id": "hk65_retake",
+          "label": { "zh-HK": "半工讀升學路", "en": "Working exam retaker" },
+          "effectText": { "zh-HK": "大幅提高大學入學機會，未來8年事業成長較快", "en": "Boosts university odds; faster career growth for 8 yrs" },
+          "annualDelta": [0, 0.7, -0.2, -0.3, 0],
+          "uniBonus": 24,
+          "duration": 8,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "當年咬牙半工讀累積的學歷與韌性，令你比同齡人更早獲晉升機會。", "en": "The credentials and grit from retaking exams while working earn you an earlier promotion." },
+            "delta": [4, 5, 0, 2, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "先做學徒", "en": "Start an apprenticeship" },
+        "delta": [4, 2, -3, 0, -2],
+        "trait": {
+          "id": "hk65_apprentice",
+          "label": { "zh-HK": "一技傍身（學徒出身）", "en": "Skilled trade apprentice" },
+          "effectText": { "zh-HK": "提早累積收入與工作保障，但升學機會降低", "en": "Steady early income & +10 job security, lower uni odds" },
+          "annualDelta": [0.7, 0.2, -0.2, 0.1, 0],
+          "uniBonus": -15,
+          "securityBonus": 10,
+          "duration": 12,
+          "followup": {
+            "afterYears": 6,
+            "text": { "zh-HK": "多年學徒手藝終於出師，你有了穩定客源與較高的工作保障。", "en": "Your years as an apprentice pay off—your trade skills give you steady clients and income." },
+            "delta": [6, 3, 0, 2, 0]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 1965, "age": 22,
+    "title": { "zh-HK": "每月家用", "en": "The monthly family allowance" },
+    "text": { "zh-HK": "弟妹仍在讀書。你的人工也是全家的緩衝。", "en": "Your younger siblings are still studying. Your wages are the household's buffer too." },
+    "options": [
+      {
+        "label": { "zh-HK": "多交家用", "en": "Contribute more 家用 (family allowance)" },
+        "delta": [-6, 0, -2, -2, 6],
+        "trait": {
+          "id": "hk65_filial_buffer",
+          "label": { "zh-HK": "撐起頭家（高家用）", "en": "Household breadwinner" },
+          "effectText": { "zh-HK": "未來10年儲蓄較慢，但家人關係深厚且日後互相照應", "en": "Slower savings for 10 yrs, but deeper family bond & future mutual support" },
+          "annualDelta": [-0.6, 0, 0, 0, 0.7],
+          "duration": 10,
+          "followup": {
+            "afterYears": 8,
+            "text": { "zh-HK": "當年你供讀的弟妹已經出社會工作，開始分擔家中開支與照顧長輩。", "en": "The younger siblings you supported have graduated and now share household costs and elder care." },
+            "delta": [5, 0, 0, 4, 6]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "留下錢進修", "en": "Keep money for training" },
+        "delta": [-2, 5, 0, -2, -5],
+        "trait": {
+          "id": "hk65_self_train",
+          "label": { "zh-HK": "夜校進修增值", "en": "Evening upskilling" },
+          "effectText": { "zh-HK": "未來10年事業與收入增幅提升，但與家人略有隔閡", "en": "Higher career & income growth for 10 yrs, slight family distance" },
+          "annualDelta": [0.5, 0.8, 0, 0, -0.3],
+          "duration": 10,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "當年留錢讀夜校考取的專業資格，幫你跨進了更高薪的行業。", "en": "The qualifications from your evening classes open the door to a better-paid field." },
+            "delta": [6, 6, 0, 1, 0]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 1965, "age": 28,
+    "title": { "zh-HK": "公屋輪候", "en": "Waiting for public housing" },
+    "text": { "zh-HK": "輪候時間不確定，私樓租金卻每月要付。", "en": "The wait is uncertain, but private rent is due every month." },
+    "options": [
+      {
+        "label": { "zh-HK": "與家人擠住等候", "en": "Crowd in with family and wait" },
+        "delta": [4, 0, -2, -4, -2],
+        "trait": {
+          "id": "hk65_crowd_wait",
+          "label": { "zh-HK": "擠住儲首期", "en": "Crowded home saver" },
+          "effectText": { "zh-HK": "大幅減輕租金負擔、提高日後置業機會，但精神空間受壓", "en": "Cuts rent drag & +12% home deposit odds, but strains mental space" },
+          "annualDelta": [0.8, 0, 0, -0.5, 0],
+          "rentMult": 0.55,
+          "homeBonus": 0.12,
+          "duration": 8,
+          "followup": {
+            "afterYears": 4,
+            "text": { "zh-HK": "多年與家人擠住省下的租金，終於累積成一筆可觀的儲蓄。", "en": "Years of crowding in with family have finally built a real financial cushion." },
+            "delta": [7, 0, 0, -2, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "租一個小單位", "en": "Rent a small flat" },
+        "delta": [-6, 0, 0, 3, 2],
+        "trait": {
+          "id": "hk65_small_rent",
+          "label": { "zh-HK": "獨立租屋空間", "en": "Independent renter" },
+          "effectText": { "zh-HK": "租金開支上升，但換來較佳精神狀態與自主生活", "en": "Higher rent burden, but steadier mental bandwidth & independence" },
+          "annualDelta": [-0.6, 0, 0.2, 0.5, 0.2],
+          "rentMult": 1.15,
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 1965, "age": 32,
+    "title": { "zh-HK": "一九九七年置業", "en": "Buying in 1997" },
+    "text": { "zh-HK": "樓價高企。金融風暴後，負資產可能令按揭高於樓價。", "en": "Prices are high. After the Asian financial crisis, negative equity can leave a mortgage larger than the flat's value." },
+    "options": [
+      {
+        "label": { "zh-HK": "承擔按揭風險", "en": "Take on mortgage risk" },
+        "delta": [-8, 0, 0, -6, 2],
+        "homeChance": 0.55,
+        "trait": {
+          "id": "hk65_97_mortgage",
+          "label": { "zh-HK": "九七按揭考驗", "en": "1997 mortgage bet" },
+          "effectText": { "zh-HK": "未來7年供樓壓力沉重，但若成功置業，長遠可避開飆升租金", "en": "Heavy mortgage strain for 7 yrs, but owning shields you from future rent surges" },
+          "annualDelta": [-0.7, 0, 0, -0.5, 0],
+          "duration": 7,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "樓市低迷期一度令人透不過氣，但撐過最難的供樓年份後，住屋開始成為你的底氣。", "en": "Surviving the negative-equity slump was grueling, but your home slowly turns into long-term security." },
+            "delta": [5, 0, 0, 3, 2]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "繼續租住", "en": "Keep renting" },
+        "delta": [-3, 0, 0, 2, -2],
+        "trait": {
+          "id": "hk65_97_rent",
+          "label": { "zh-HK": "避開九七摸頂", "en": "Avoided 1997 peak" },
+          "effectText": { "zh-HK": "免受負資產衝擊、保住現金流，但仍要面對長期租金上漲", "en": "Spared negative equity & kept liquidity, but exposed to rising rents" },
+          "annualDelta": [0.3, 0, 0, 0.4, 0],
+          "duration": 7
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 1965, "age": 38,
+    "title": { "zh-HK": "沙士下的工作", "en": "Work during SARS" },
+    "text": { "zh-HK": "二〇〇三年，生計與感染風險同時迫近。", "en": "In 2003, the risk of infection and the need for income arrive together." },
+    "options": [
+      {
+        "label": { "zh-HK": "繼續上班", "en": "Keep working" },
+        "delta": [4, 2, -6, -4, -2],
+        "trait": {
+          "id": "hk65_sars_push",
+          "label": { "zh-HK": "疫市守住飯碗", "en": "Kept post through SARS" },
+          "effectText": { "zh-HK": "保住年資與較高工作保障，但身體留下透支痕跡", "en": "Preserved seniority & +8 job security, with lasting physical fatigue" },
+          "annualDelta": [0.4, 0.3, -0.4, 0, 0],
+          "securityBonus": 8,
+          "duration": 8
+        }
+      },
+      {
+        "label": { "zh-HK": "減少工作", "en": "Cut back work" },
+        "delta": [-6, -3, 2, 1, 3],
+        "trait": {
+          "id": "hk65_sars_protect",
+          "label": { "zh-HK": "疫中護家保重", "en": "Protected health & family" },
+          "effectText": { "zh-HK": "收入一度放緩，但身體與家庭凝聚力更穩固", "en": "Slower career recovery, but stronger health & family resilience" },
+          "annualDelta": [-0.3, 0, 0.4, 0.3, 0.4],
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 1965, "age": 55,
+    "title": { "zh-HK": "退休與照顧", "en": "Retirement and care" },
+    "text": { "zh-HK": "強積金未必足夠；長者也需要陪診。", "en": "MPF retirement savings may not be enough, and an older relative needs medical visits." },
+    "options": [
+      {
+        "label": { "zh-HK": "減工照顧家人", "en": "Work less to provide care" },
+        "delta": [-6, -3, -2, -3, 6],
+        "care": 1,
+        "trait": {
+          "id": "hk65_senior_care",
+          "label": { "zh-HK": "半退照顧長者", "en": "Semi-retired caregiver" },
+          "effectText": { "zh-HK": "晚年財務較緊，但家人關係緊密無憾", "en": "Tighter retirement budget, deeper family bond" },
+          "annualDelta": [-0.6, 0, 0.2, 0.2, 0.7],
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "繼續全職", "en": "Stay full-time" },
+        "delta": [5, 1, -3, -4, -4],
+        "trait": {
+          "id": "hk65_senior_work",
+          "label": { "zh-HK": "延遲退休儲備", "en": "Extended full-time work" },
+          "effectText": { "zh-HK": "充實退休儲蓄，但體力與陪家人時間持續損耗", "en": "Builds retirement buffer, but drains health & family time" },
+          "annualDelta": [0.8, 0, -0.5, -0.3, -0.3],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 17,
+    "title": { "zh-HK": "文憑試的選擇", "en": "Choosing after the DSE" },
+    "text": { "zh-HK": "大學學位較普遍，但升學和補習也有成本。", "en": "Degrees are more common, but education and exam preparation still cost money." },
+    "options": [
+      {
+        "label": { "zh-HK": "投入升學", "en": "Invest in further study" },
+        "delta": [-5, 6, -2, -5, 0],
+        "trait": {
+          "id": "hk00_dse_study",
+          "label": { "zh-HK": "大學學位路線", "en": "University degree track" },
+          "effectText": { "zh-HK": "大幅提高大學入學機會，但頭幾年學費與精神壓力較重", "en": "High university odds & career ceiling, higher early cost" },
+          "annualDelta": [-0.4, 0.8, 0, -0.2, 0],
+          "uniBonus": 25,
+          "duration": 8,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "大學畢業學歷成為專業職位的入場券，但學債與競爭也隨之而來。", "en": "Your degree unlocks professional roles, though credential competition remains fierce." },
+            "delta": [2, 6, 0, -2, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "先工作", "en": "Enter work first" },
+        "delta": [4, 1, -2, 0, -2],
+        "trait": {
+          "id": "hk00_early_work",
+          "label": { "zh-HK": "提早投身職場", "en": "Early workforce entrant" },
+          "effectText": { "zh-HK": "早4年累積存款與社會經驗，但較難進入學位門檻行業", "en": "Earlier savings & cash flow, narrower credentialed roles" },
+          "annualDelta": [0.6, 0.1, 0, 0.2, 0],
+          "uniBonus": -18,
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 22,
+    "title": { "zh-HK": "第一份工", "en": "The first job" },
+    "text": { "zh-HK": "學位不保證高薪，入職人工追不上生活成本。", "en": "A degree does not guarantee a high salary; entry pay struggles to keep up with living costs." },
+    "options": [
+      {
+        "label": { "zh-HK": "接受長工時職位", "en": "Accept the long-hours role" },
+        "delta": [4, 4, -5, -6, -2],
+        "trait": {
+          "id": "hk00_long_hours",
+          "label": { "zh-HK": "高壓長工時起步", "en": "High-pressure fast track" },
+          "effectText": { "zh-HK": "未來6年薪資與履歷躍升較快，但持續消耗身心健康", "en": "Faster pay & resume growth for 6 yrs, ongoing burnout drain" },
+          "annualDelta": [0.8, 0.7, -0.6, -0.6, -0.2],
+          "duration": 6,
+          "followup": {
+            "afterYears": 4,
+            "text": { "zh-HK": "幾年拼命加班換來亮眼履歷與加薪，但體檢報告也開始亮起黃燈。", "en": "Years of overtime brought raises and a strong CV—along with warning signs at your health check." },
+            "delta": [6, 5, -5, -4, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "等待較合適的工作", "en": "Wait for a better fit" },
+        "delta": [-5, -2, 1, 2, -1],
+        "trait": {
+          "id": "hk00_balanced_start",
+          "label": { "zh-HK": "工作生活平衡", "en": "Sustainable career pace" },
+          "effectText": { "zh-HK": "起步存款較少，但未來6年身心狀態較穩定、不易耗盡", "en": "Slower early savings, steadier health & mental bandwidth" },
+          "annualDelta": [-0.2, 0.2, 0.4, 0.5, 0.2],
+          "duration": 6
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 28,
+    "title": { "zh-HK": "留家還是租房", "en": "Stay home or rent" },
+    "text": { "zh-HK": "納米樓租金高，留在家中則缺少私人空間。", "en": "A nano-flat is expensive; staying with parents leaves little private space." },
+    "options": [
+      {
+        "label": { "zh-HK": "留在家中儲錢", "en": "Stay home and save" },
+        "delta": [5, 0, 0, -4, -2],
+        "trait": {
+          "id": "hk00_stay_home",
+          "label": { "zh-HK": "留家儲首期", "en": "Living with parents to save" },
+          "effectText": { "zh-HK": "大幅節省租金、提高日後上車機會，但缺少私人空間", "en": "Halves rent drag & +12% deposit odds, tighter mental space" },
+          "annualDelta": [0.9, 0, 0, -0.5, -0.2],
+          "rentMult": 0.45,
+          "homeBonus": 0.12,
+          "duration": 8,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "留家五年省下的幾十萬租金，成為你面對樓市與轉職時最大的緩衝。", "en": "Five years of saved rent at home built a major buffer for housing and career shifts." },
+            "delta": [8, 0, 0, -2, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "租小單位", "en": "Rent a tiny flat" },
+        "delta": [-7, 0, 0, 3, 1],
+        "trait": {
+          "id": "hk00_nano_rent",
+          "label": { "zh-HK": "獨居納米樓", "en": "Independent nano-flat" },
+          "effectText": { "zh-HK": "租金壓力增加，但擁有完全屬於自己的喘息空間", "en": "Higher rent burden, but restorative personal space" },
+          "annualDelta": [-0.7, 0, 0.2, 0.6, 0.2],
+          "rentMult": 1.2,
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 35,
+    "title": { "zh-HK": "上車門檻", "en": "The ownership threshold" },
+    "text": { "zh-HK": "首期與按揭利率令置業不只取決於努力。", "en": "The deposit and mortgage rate make homeownership about more than effort." },
+    "options": [
+      {
+        "label": { "zh-HK": "盡力湊首期", "en": "Stretch for a deposit" },
+        "delta": [-7, 0, -2, -6, 0],
+        "homeChance": 0.25,
+        "trait": {
+          "id": "hk00_stretch_buy",
+          "label": { "zh-HK": "高成數按揭壓力", "en": "Stretched mortgage" },
+          "effectText": { "zh-HK": "未來10年供款緊絀，但若上車成功可鎖定長遠居所", "en": "Tight cash flow for 10 yrs, secures long-term shelter if bought" },
+          "annualDelta": [-0.6, 0, -0.2, -0.4, 0],
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "保留流動資金", "en": "Keep a cash buffer" },
+        "delta": [2, 0, 0, 2, -2],
+        "trait": {
+          "id": "hk00_cash_buffer",
+          "label": { "zh-HK": "靈活現金流策略", "en": "Liquid cash-buffer strategy" },
+          "effectText": { "zh-HK": "不被樓債綁死、抗風險能力高，但長遠仍受租金波動影響", "en": "Resilient liquidity & calmer mind, ongoing rent exposure" },
+          "annualDelta": [0.5, 0.2, 0, 0.4, 0],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 45,
+    "title": { "zh-HK": "工作與陪診", "en": "Work and hospital visits" },
+    "text": { "zh-HK": "事業高峰與父母的醫療需要碰在一起。", "en": "Peak career demands coincide with your parents' medical needs." },
+    "options": [
+      {
+        "label": { "zh-HK": "調整工作照顧父母", "en": "Adjust work to care for parents" },
+        "delta": [-4, -4, -2, -3, 6],
+        "care": 1,
+        "trait": {
+          "id": "hk00_direct_care",
+          "label": { "zh-HK": "親自照料雙親", "en": "Hands-on family carer" },
+          "effectText": { "zh-HK": "職涯升遷放慢，但家庭連結與彼此理解大幅加深", "en": "Slower career climb, deeply strengthened family bond" },
+          "annualDelta": [-0.5, -0.3, 0, 0.1, 0.8],
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "支付外間照顧", "en": "Pay for outside care" },
+        "delta": [-7, 1, 0, -2, 2],
+        "care": 1,
+        "trait": {
+          "id": "hk00_paid_care",
+          "label": { "zh-HK": "外聘護理開支", "en": "Funded outside care" },
+          "effectText": { "zh-HK": "保住事業軌道，但長期負擔高額護理費用", "en": "Protects career momentum, sustained care expenses" },
+          "annualDelta": [-0.9, 0.4, 0.1, -0.1, 0.2],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 55,
+    "title": { "zh-HK": "再培訓", "en": "Retraining" },
+    "text": { "zh-HK": "行業轉型，重新學習需要時間，也需要休息。", "en": "The industry is changing. Retraining takes time, as does recovery." },
+    "options": [
+      {
+        "label": { "zh-HK": "報讀課程", "en": "Take a course" },
+        "delta": [-4, 5, -2, -4, 0],
+        "trait": {
+          "id": "hk00_retrain",
+          "label": { "zh-HK": "中年轉型再培訓", "en": "Late-career reskilling" },
+          "effectText": { "zh-HK": "提高後期工作保障與收入續航力，但學習期較累", "en": "+12 job security & steady late income, tiring transition" },
+          "annualDelta": [0.5, 0.5, -0.2, -0.1, 0],
+          "securityBonus": 12,
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "保留體力", "en": "Preserve your energy" },
+        "delta": [-2, -3, 4, 3, 0],
+        "trait": {
+          "id": "hk00_pace_self",
+          "label": { "zh-HK": "放慢節奏養生", "en": "Paced pre-retirement" },
+          "effectText": { "zh-HK": "收入逐步收縮，但身心狀態平穩迎接晚年", "en": "Modest income tapering, healthier transition to 65" },
+          "annualDelta": [-0.4, -0.2, 0.6, 0.5, 0.2],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 17,
+    "title": { "zh-HK": "高考與學額", "en": "Gaokao and scarce places" },
+    "text": { "zh-HK": "高考競爭激烈；大學學額遠少於考生。", "en": "The Gaokao university entrance exam is intensely competitive; places are scarce." },
+    "options": [
+      {
+        "label": { "zh-HK": "再準備一年", "en": "Prepare for another year" },
+        "delta": [-4, 6, -2, -5, -1],
+        "trait": {
+          "id": "cn65_gaokao_retry",
+          "label": { "zh-HK": "復讀衝刺大學", "en": "Gaokao retaker" },
+          "effectText": { "zh-HK": "大幅提高大學錄取機會，未來8年事業起點較高", "en": "Major boost to university odds & 8-yr career climb" },
+          "annualDelta": [0, 0.7, -0.1, -0.2, 0],
+          "uniBonus": 24,
+          "duration": 8,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "當年多熬一年換來的學歷，在八十年代末成為稀缺的幹部與技術資格。", "en": "That extra year of Gaokao prep paid off—your rare credentials open technical and managerial paths." },
+            "delta": [5, 6, 0, 2, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "開始工作", "en": "Start working" },
+        "delta": [4, 1, -3, 0, -1],
+        "trait": {
+          "id": "cn65_early_factory",
+          "label": { "zh-HK": "早進單位工作", "en": "Early danwei worker" },
+          "effectText": { "zh-HK": "提早賺取工資與工齡，但大學錄取機會大幅降低", "en": "Early wages & seniority, much lower university odds" },
+          "annualDelta": [0.6, 0.1, -0.2, 0.1, 0],
+          "uniBonus": -15,
+          "securityBonus": 8,
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 22,
+    "title": { "zh-HK": "離鄉工作", "en": "Leaving home for work" },
+    "text": { "zh-HK": "沿海城市有工廠職位，但沒有本地戶口，公共服務較難取得。", "en": "Coastal factories offer work, but without local hukou (household registration), services are harder to access." },
+    "options": [
+      {
+        "label": { "zh-HK": "到沿海工作", "en": "Move to the coast" },
+        "delta": [5, 3, -5, -4, -4],
+        "trait": {
+          "id": "cn65_coastal",
+          "label": { "zh-HK": "南下沿海闖蕩", "en": "Coastal boom migrant" },
+          "effectText": { "zh-HK": "未來10年收入與機會明顯更高，但遠離家人且缺少本地保障", "en": "Stronger wages & opportunity for 10 yrs, less local safety net" },
+          "annualDelta": [1.0, 0.5, -0.4, -0.3, -0.4],
+          "securityBonus": -6,
+          "duration": 10,
+          "followup": {
+            "afterYears": 6,
+            "text": { "zh-HK": "沿海開放浪潮令你存下第一桶金，雖然長年異鄉奔波仍覺孤單。", "en": "The coastal boom helped you save a real nest egg, though years away from home took a quiet toll." },
+            "delta": [8, 4, -2, 0, -2]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "留在家鄉", "en": "Stay in your hometown" },
+        "delta": [-3, -2, 1, 1, 4],
+        "trait": {
+          "id": "cn65_hometown",
+          "label": { "zh-HK": "留守家鄉單位", "en": "Hometown roots" },
+          "effectText": { "zh-HK": "生活成本較低、家人照應近，但收入增長較緩", "en": "Lower living costs & close family support, slower wage growth" },
+          "annualDelta": [-0.3, -0.1, 0.3, 0.3, 0.5],
+          "rentMult": 0.7,
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 30,
+    "title": { "zh-HK": "國企下崗", "en": "SOE layoffs" },
+    "text": { "zh-HK": "九十年代國企重組，穩定工作與附帶福利不再有保障。", "en": "In the 1990s, state-owned enterprise restructuring puts stable work and benefits at risk." },
+    "options": [
+      {
+        "label": { "zh-HK": "自費學新技能", "en": "Pay to retrain" },
+        "delta": [-5, 5, -2, -4, 0],
+        "trait": {
+          "id": "cn65_soe_retrain",
+          "label": { "zh-HK": "下崗轉型學新技", "en": "Post-SOE reskilled" },
+          "effectText": { "zh-HK": "未來10年重拾市場競爭力與較高工作保障", "en": "Rebuilds market income & +10 job security for 10 yrs" },
+          "annualDelta": [0.5, 0.6, 0, 0.1, 0],
+          "securityBonus": 10,
+          "duration": 10,
+          "followup": {
+            "afterYears": 5,
+            "text": { "zh-HK": "當年咬牙自費轉型的新技能，讓你順利接入新興民企與服務業。", "en": "The skills you paid to learn during SOE restructuring landed you steady work in the new private economy." },
+            "delta": [6, 5, 0, 3, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "接受臨時工作", "en": "Take casual work" },
+        "delta": [2, -2, -4, -4, 0],
+        "trait": {
+          "id": "cn65_casual",
+          "label": { "zh-HK": "零工過渡生計", "en": "Casual work buffer" },
+          "effectText": { "zh-HK": "即時維持現金流，但工作保障偏低且體力消耗大", "en": "Immediate cash flow, lower job security & heavier fatigue" },
+          "annualDelta": [0.1, -0.3, -0.4, -0.2, 0],
+          "securityBonus": -8,
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 35,
+    "title": { "zh-HK": "房改後", "en": "After housing reform" },
+    "text": { "zh-HK": "單位分房逐漸讓位給商品房；買房需要新的家庭儲蓄。", "en": "Work-unit housing allocation gives way to commercial housing; buying requires new family savings." },
+    "options": [
+      {
+        "label": { "zh-HK": "借錢買房", "en": "Borrow to buy" },
+        "delta": [-7, 0, 0, -5, 1],
+        "homeChance": 0.5,
+        "trait": {
+          "id": "cn65_reform_buy",
+          "label": { "zh-HK": "房改上車還債", "en": "Early commercial-home buyer" },
+          "effectText": { "zh-HK": "頭幾年還債緊絀，但若成功買房，將避開日後暴漲的房價與租金", "en": "Early debt squeeze, but owning shields you from the 2000s property boom" },
+          "annualDelta": [-0.5, 0, 0, -0.3, 0],
+          "duration": 7,
+          "followup": {
+            "afterYears": 7,
+            "text": { "zh-HK": "城鎮房價十年翻倍，當年借錢買下的單位成為家庭最穩固的資產。", "en": "Urban home prices multiplied over the decade—that early purchase became your family's anchor." },
+            "delta": [8, 0, 0, 4, 2]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "繼續租住", "en": "Keep renting" },
+        "delta": [-3, 0, 0, 1, -2],
+        "trait": {
+          "id": "cn65_reform_rent",
+          "label": { "zh-HK": "錯過房改窗口", "en": "Missed early housing window" },
+          "effectText": { "zh-HK": "免去初期負債，但往後要面對城鎮租金持續上升", "en": "No early debt, but exposed to rising urban rents" },
+          "annualDelta": [0.2, 0, 0, 0.2, 0],
+          "duration": 7
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 45,
+    "title": { "zh-HK": "孩子的教育", "en": "A child's education" },
+    "text": { "zh-HK": "教育支出上升，家庭保障仍然有限。", "en": "Education costs are rising while the household safety net remains limited." },
+    "options": [
+      {
+        "label": { "zh-HK": "支付額外教育費", "en": "Pay for extra education" },
+        "delta": [-7, 0, -2, -3, 4],
+        "care": 1,
+        "trait": {
+          "id": "cn65_kid_edu",
+          "label": { "zh-HK": "全力托舉下一代", "en": "Heavy education investment" },
+          "effectText": { "zh-HK": "未來8年儲蓄受壓，但孩子成長順遂、親子關係更緊密", "en": "Tighter savings for 8 yrs, stronger bond & family pride" },
+          "annualDelta": [-0.6, 0, 0, 0, 0.6],
+          "duration": 8
+        }
+      },
+      {
+        "label": { "zh-HK": "保留應急儲蓄", "en": "Keep an emergency fund" },
+        "delta": [3, 0, 0, 1, -4],
+        "trait": {
+          "id": "cn65_emergency_fund",
+          "label": { "zh-HK": "穩健家庭儲備", "en": "Household safety net" },
+          "effectText": { "zh-HK": "醫療與退休緩衝更充裕，但偶爾仍會掛心是否給得不夠", "en": "Stronger medical & retirement buffer, slight family tension" },
+          "annualDelta": [0.6, 0, 0.2, 0.2, -0.2],
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 55,
+    "title": { "zh-HK": "父母的醫藥費", "en": "Parents' medical bills" },
+    "text": { "zh-HK": "退休保障有所擴大，但自付醫療費仍可能壓倒儲蓄。", "en": "Pension coverage has expanded, but out-of-pocket care can still overwhelm savings." },
+    "options": [
+      {
+        "label": { "zh-HK": "承擔費用並照顧", "en": "Pay and provide care" },
+        "delta": [-7, 0, -3, -4, 6],
+        "care": 1,
+        "trait": {
+          "id": "cn65_solo_med",
+          "label": { "zh-HK": "獨力承擔醫療照護", "en": "Primary elder caregiver" },
+          "effectText": { "zh-HK": "財務與體力消耗較重，但盡孝無愧、家人情感深厚", "en": "Heavy financial & physical load, deep family bond" },
+          "annualDelta": [-0.7, 0, -0.3, -0.1, 0.7],
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "與親屬分擔", "en": "Share responsibility with relatives" },
+        "delta": [-3, 0, 0, -1, 1],
+        "care": 1,
+        "trait": {
+          "id": "cn65_shared_med",
+          "label": { "zh-HK": "家族協作分擔", "en": "Shared family care" },
+          "effectText": { "zh-HK": "保住基本養老儲蓄與身心平衡", "en": "Preserves retirement buffer & health balance" },
+          "annualDelta": [-0.2, 0, 0.2, 0.2, 0.2],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 17,
+    "title": { "zh-HK": "高考之後", "en": "After the Gaokao" },
+    "text": { "zh-HK": "擴招增加了機會，也令學歷競爭延長。", "en": "University expansion creates opportunities, but also prolongs credential competition." },
+    "options": [
+      {
+        "label": { "zh-HK": "投入大學教育", "en": "Invest in university" },
+        "delta": [-5, 6, -2, -5, 0],
+        "trait": {
+          "id": "cn00_uni_track",
+          "label": { "zh-HK": "本科升學路線", "en": "University degree track" },
+          "effectText": { "zh-HK": "大幅提高大學錄取與白領起點，但學歷內卷壓力持續", "en": "High uni odds & white-collar entry, sustained credential pressure" },
+          "annualDelta": [-0.3, 0.8, 0, -0.2, 0],
+          "uniBonus": 25,
+          "duration": 8
+        }
+      },
+      {
+        "label": { "zh-HK": "選擇職業訓練", "en": "Choose vocational training" },
+        "delta": [-2, 3, -2, 0, -1],
+        "trait": {
+          "id": "cn00_vocational",
+          "label": { "zh-HK": "實用技能路線", "en": "Vocational skill track" },
+          "effectText": { "zh-HK": "提早就業、收入與工作保障較平穩，但天花板較早出現", "en": "Faster employment & +8 job security, modest career ceiling" },
+          "annualDelta": [0.5, 0.2, 0, 0.2, 0],
+          "uniBonus": -18,
+          "securityBonus": 8,
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 22,
+    "title": { "zh-HK": "考研、考公，還是工作", "en": "Further exams or work" },
+    "text": { "zh-HK": "研究生與公務員考試競爭激烈，準備期也有機會成本。", "en": "Postgraduate and civil-service exams are competitive, and preparation has an opportunity cost." },
+    "options": [
+      {
+        "label": { "zh-HK": "全力備考", "en": "Prepare full-time" },
+        "delta": [-6, 5, -2, -6, -1],
+        "trait": {
+          "id": "cn00_kaoyan",
+          "label": { "zh-HK": "考研／考公衝刺", "en": "Exam-track specialist" },
+          "effectText": { "zh-HK": "前幾年少賺工資且焦慮，但成功後大幅提升事業穩定度", "en": "Early income gap & stress, stronger career stability & +10 security" },
+          "annualDelta": [-0.2, 0.8, 0, -0.3, 0],
+          "securityBonus": 10,
+          "duration": 7,
+          "followup": {
+            "afterYears": 4,
+            "text": { "zh-HK": "當年全力備考換來的學歷與體制門票，在經濟波動時成為難得的護城河。", "en": "Your full-time exam preparation paid off with rare job stability during a tough market." },
+            "delta": [5, 6, 0, 3, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "接受入門工作", "en": "Take an entry-level job" },
+        "delta": [3, 2, -3, -3, -1],
+        "trait": {
+          "id": "cn00_entry_work",
+          "label": { "zh-HK": "提早累積職場年資", "en": "Early market experience" },
+          "effectText": { "zh-HK": "現金流起步較快，但需靠持續表現面對職場波動", "en": "Faster early cash flow, exposed to private-sector swings" },
+          "annualDelta": [0.6, 0.3, -0.2, 0, 0],
+          "duration": 7
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 28,
+    "title": { "zh-HK": "九九六還是回家鄉", "en": "996 or return home" },
+    "text": { "zh-HK": "一線城市薪酬較高，九九六工時卻侵蝕健康；回家鄉的機會也較少。", "en": "A Tier-1 city pays more, but 996 (9am–9pm, six days) erodes health. Home offers fewer opportunities." },
+    "options": [
+      {
+        "label": { "zh-HK": "留在一線城市", "en": "Stay in the Tier-1 city" },
+        "delta": [5, 4, -7, -7, -2],
+        "trait": {
+          "id": "cn00_tier1_996",
+          "label": { "zh-HK": "一線城市九九六", "en": "Tier-1 996 fast lane" },
+          "effectText": { "zh-HK": "每年收入與事業躍升快，但租金高且嚴重透支身心健康", "en": "Strong annual pay & career gains, high rent & heavy burnout" },
+          "annualDelta": [1.1, 0.7, -0.8, -0.7, -0.3],
+          "rentMult": 1.2,
+          "duration": 8,
+          "followup": {
+            "afterYears": 4,
+            "text": { "zh-HK": "一線城市四年高強度打拼讓你存下不少積蓄，但長期熬夜令身體發出警號。", "en": "Four years of Tier-1 996 built real savings—until chronic exhaustion forced you to slow down." },
+            "delta": [7, 4, -6, -5, 0]
+          }
+        }
+      },
+      {
+        "label": { "zh-HK": "回到較小城市", "en": "Return to a smaller city" },
+        "delta": [-4, -3, 3, 3, 3],
+        "trait": {
+          "id": "cn00_small_city",
+          "label": { "zh-HK": "回流小城生活", "en": "Smaller-city pace" },
+          "effectText": { "zh-HK": "租金大減、身心與家庭關係回暖、置業門檻較低，但升職較慢", "en": "Much lower rent, healthier life & +12% home odds, slower career" },
+          "annualDelta": [-0.3, -0.2, 0.6, 0.6, 0.5],
+          "rentMult": 0.55,
+          "homeBonus": 0.12,
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 35,
+    "title": { "zh-HK": "房貸與儲蓄", "en": "Mortgage or savings" },
+    "text": { "zh-HK": "房地產調整不代表首期風險消失。", "en": "A property downturn does not eliminate the risk of a large deposit." },
+    "options": [
+      {
+        "label": { "zh-HK": "買入小單位", "en": "Buy a small flat" },
+        "delta": [-7, 0, 0, -5, 1],
+        "homeChance": 0.3,
+        "trait": {
+          "id": "cn00_mortgage",
+          "label": { "zh-HK": "房貸供樓周期", "en": "Long-term mortgage" },
+          "effectText": { "zh-HK": "未來10年供款壓力大，但若買入成功可免受租金波動", "en": "Heavy monthly mortgage for 10 yrs, locks in shelter if bought" },
+          "annualDelta": [-0.6, 0, 0, -0.4, 0],
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "繼續租住", "en": "Continue renting" },
+        "delta": [-4, 0, 0, 1, -1],
+        "trait": {
+          "id": "cn00_liquid",
+          "label": { "zh-HK": "輕資產租住", "en": "Asset-light renter" },
+          "effectText": { "zh-HK": "保住抗風險儲蓄與心理彈性，但仍需長期付租", "en": "Keeps emergency liquidity & peace of mind, ongoing rent" },
+          "annualDelta": [0.4, 0.1, 0, 0.4, 0],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 45,
+    "title": { "zh-HK": "四二一家庭", "en": "The 4-2-1 family" },
+    "text": { "zh-HK": "一名獨生子女可能要協調兩名父母及四名祖父母的照顧。", "en": "One only child may coordinate care for two parents and four grandparents: the 4-2-1 structure." },
+    "options": [
+      {
+        "label": { "zh-HK": "減工親自照顧", "en": "Reduce work to provide care" },
+        "delta": [-6, -4, -3, -4, 6],
+        "care": 1,
+        "trait": {
+          "id": "cn00_421_care",
+          "label": { "zh-HK": "獨生子女親自陪護", "en": "Only-child hands-on carer" },
+          "effectText": { "zh-HK": "收入與事業放緩，但長輩安穩、家庭紐帶更深", "en": "Slower earnings, stronger family peace & bond" },
+          "annualDelta": [-0.6, -0.3, -0.1, 0.1, 0.8],
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "支付外間照顧", "en": "Pay for outside care" },
+        "delta": [-8, 0, 0, -3, 2],
+        "care": 1,
+        "trait": {
+          "id": "cn00_421_paid",
+          "label": { "zh-HK": "高昂照護帳單", "en": "Funded eldercare plan" },
+          "effectText": { "zh-HK": "保住全職工作，但未來10年照護開支沉重", "en": "Preserves career track, heavy ongoing care bills" },
+          "annualDelta": [-0.9, 0.3, 0.1, -0.1, 0.2],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 55,
+    "title": { "zh-HK": "產業轉型", "en": "Industry restructuring" },
+    "text": { "zh-HK": "職位變化與退休儲備同時帶來壓力。", "en": "Changing jobs and the need for retirement savings create pressure at the same time." },
+    "options": [
+      {
+        "label": { "zh-HK": "再培訓", "en": "Retrain" },
+        "delta": [-4, 5, -2, -4, 0],
+        "trait": {
+          "id": "cn00_retrain",
+          "label": { "zh-HK": "二次學習轉型", "en": "Late-career reskilling" },
+          "effectText": { "zh-HK": "延長職場續航力與工作保障，但學習期較耗神", "en": "+12 job security & extended earnings, tiring transition" },
+          "annualDelta": [0.5, 0.5, -0.2, -0.1, 0],
+          "securityBonus": 12,
+          "duration": 10
+        }
+      },
+      {
+        "label": { "zh-HK": "降低工時", "en": "Reduce hours" },
+        "delta": [-4, -3, 4, 3, 1],
+        "trait": {
+          "id": "cn00_reduce_hours",
+          "label": { "zh-HK": "降速保養身心", "en": "Paced wind-down" },
+          "effectText": { "zh-HK": "存款增長變慢，但健康與心態平穩步入晚年", "en": "Slower savings, steadier health & calm into 65" },
+          "annualDelta": [-0.4, -0.2, 0.6, 0.5, 0.3],
+          "duration": 10
+        }
+      }
+    ]
+  }
 ]
