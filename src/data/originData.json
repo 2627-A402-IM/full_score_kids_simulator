@@ -1,0 +1,193 @@
+{
+  "note": {
+    "zh-HK": "以下機率參考香港政府統計處、立法會研究簡報、香港親子教養調查（N=7,585）、國家統計局、民政部及中國家庭追蹤調查（CFPS 2020）等公開資料整理為遊戲模型權重，用於呈現不同世代的結構分布。",
+    "en": "Probabilities are modeled from public benchmarks including HK C&SD, LegCo Research Briefs, a 7,585-dyad HK parenting survey, China NBS, Ministry of Civil Affairs, and CFPS 2020 to reflect structural distributions across cohorts."
+  },
+  "sources": {
+    "hk": [
+      {
+        "label": { "zh-HK": "香港統計處：單親人士主題性報告", "en": "HK C&SD: Thematic Report on Single Parents" },
+        "url": "https://www.censtatd.gov.hk/en/EIndexbySubject.html?pcode=B1120116&scode=600"
+      },
+      {
+        "label": { "zh-HK": "立法會研究簡報：低收入住戶特徵 (2023)", "en": "LegCo Research Brief: Low-income Households (2023)" },
+        "url": "https://app7.legco.gov.hk/rpdb/en/uploads/2023/RB/RB02_2023_20230804_en.pdf"
+      },
+      {
+        "label": { "zh-HK": "香港小學家長教養方式研究 (N=7,585, PMC6480629)", "en": "HK Parenting Styles Survey (N=7,585, PMC6480629)" },
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6480629/"
+      }
+    ],
+    "cn_urban": [
+      {
+        "label": { "zh-HK": "國家統計局：城鎮居民收入分層資料", "en": "NBS: Urban Household Income Distribution" },
+        "url": "https://www.stats.gov.cn/english/"
+      },
+      {
+        "label": { "zh-HK": "中國家庭追蹤調查 CFPS 教養方式研究 (PMC11273907)", "en": "CFPS 2020 Parenting Styles Study (PMC11273907)" },
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11273907/"
+      },
+      {
+        "label": { "zh-HK": "中國城鎮離婚與單親家庭趨勢（民政部／研究整理）", "en": "China Divorce & Single-Parent Trends (MCA / Demographic Research)" },
+        "url": "https://www.demographic-research.org/volumes/vol44/25/44-25.pdf"
+      }
+    ]
+  },
+  "dimensions": {
+    "economy": {
+      "label": { "zh-HK": "家庭經濟", "en": "Economic status" },
+      "options": [
+        {
+          "id": "grassroots",
+          "label": { "zh-HK": "基層／低收入家庭", "en": "Grassroots / low-income" },
+          "desc": { "zh-HK": "收入貼近貧窮線，住屋擠迫，凡事精打細算，幾乎沒有試錯緩衝。", "en": "Near the poverty line with tight housing and almost no financial buffer for setbacks." },
+          "weights": { "hk_1965": 35, "hk_2000": 21, "cn_urban_1965": 30, "cn_urban_2000": 18 },
+          "initDelta": [-12, -4, -3, -3, 2],
+          "annualDelta": [-0.6, 0, 0, -0.2, 0],
+          "homeBonus": -0.06
+        },
+        {
+          "id": "working",
+          "label": { "zh-HK": "普通打工家庭", "en": "Working-class household" },
+          "desc": { "zh-HK": "溫飽無憂但手頭緊絀，靠雙親辛勞維持日常開支與子女教育。", "en": "Basic needs covered through parents' long hours, leaving modest savings." },
+          "weights": { "hk_1965": 43, "hk_2000": 34, "cn_urban_1965": 52, "cn_urban_2000": 34 },
+          "initDelta": [-3, 0, 0, 0, 1],
+          "annualDelta": [0, 0, 0, 0, 0],
+          "homeBonus": 0
+        },
+        {
+          "id": "middle",
+          "label": { "zh-HK": "中產家庭", "en": "Middle-class household" },
+          "desc": { "zh-HK": "有穩定儲蓄與教育資源，補習、升學與起步期有一定支援。", "en": "Stable savings and educational resources that cushion early adulthood." },
+          "weights": { "hk_1965": 17, "hk_2000": 33, "cn_urban_1965": 15, "cn_urban_2000": 36 },
+          "initDelta": [9, 5, 2, 2, 0],
+          "annualDelta": [0.3, 0.2, 0, 0, 0],
+          "homeBonus": 0.08
+        },
+        {
+          "id": "affluent",
+          "label": { "zh-HK": "寬裕／富裕家庭", "en": "Affluent household" },
+          "desc": { "zh-HK": "資產充裕，能負擔海外升學或置業首期支援，容錯空間大。", "en": "Substantial assets offering study options, safety nets, and deposit support." },
+          "weights": { "hk_1965": 5, "hk_2000": 12, "cn_urban_1965": 3, "cn_urban_2000": 12 },
+          "initDelta": [20, 8, 4, 4, 0],
+          "annualDelta": [0.7, 0.3, 0.2, 0.2, 0],
+          "homeBonus": 0.2
+        }
+      ]
+    },
+    "structure": {
+      "label": { "zh-HK": "家庭結構", "en": "Family structure" },
+      "options": [
+        {
+          "id": "nuclear",
+          "label": { "zh-HK": "雙親核心家庭", "en": "Two-parent nuclear family" },
+          "desc": { "zh-HK": "父母同住分擔生計與照顧，家庭分工較清晰。", "en": "Both parents share household income and caregiving responsibilities." },
+          "weights": { "hk_1965": 54, "hk_2000": 69, "cn_urban_1965": 52, "cn_urban_2000": 62 },
+          "initDelta": [2, 0, 1, 2, 2],
+          "annualDelta": [0, 0, 0, 0, 0],
+          "homeBonus": 0
+        },
+        {
+          "id": "extended",
+          "label": { "zh-HK": "三代同堂／大家庭", "en": "Multi-generational household" },
+          "desc": { "zh-HK": "祖輩或弟妹同住，照應多但居住空間較窄，家庭責任更重。", "en": "Grandparents or siblings share the home: strong ties, tighter space, heavier duty." },
+          "weights": { "hk_1965": 41, "hk_2000": 19, "cn_urban_1965": 44, "cn_urban_2000": 29 },
+          "initDelta": [-2, 0, 0, -2, 6],
+          "annualDelta": [-0.2, 0, 0, -0.1, 0.3],
+          "homeBonus": 0.02
+        },
+        {
+          "id": "divorced",
+          "label": { "zh-HK": "單親／離異家庭", "en": "Divorced / single-parent family" },
+          "desc": { "zh-HK": "由單親一方獨力撫養，經濟與情緒壓力較早落在你肩上，也令你更早獨立。", "en": "Raised by one parent after divorce or separation; financial and emotional weight arrives earlier." },
+          "weights": { "hk_1965": 5, "hk_2000": 12, "cn_urban_1965": 4, "cn_urban_2000": 9 },
+          "initDelta": [-7, 1, -1, -6, -3],
+          "annualDelta": [-0.3, 0.2, 0, -0.2, 0],
+          "homeBonus": -0.04
+        }
+      ]
+    },
+    "parenting": {
+      "label": { "zh-HK": "教養方式", "en": "Parenting style" },
+      "options": [
+        {
+          "id": "authoritative",
+          "label": { "zh-HK": "民主溝通型", "en": "Authoritative & communicative" },
+          "desc": { "zh-HK": "有原則亦願意傾聽，給予情感支持與討論空間。", "en": "Warm yet structured; parents listen and explain expectations." },
+          "weights": { "hk_1965": 18, "hk_2000": 35, "cn_urban_1965": 18, "cn_urban_2000": 36 },
+          "initDelta": [0, 2, 2, 7, 8],
+          "annualDelta": [0, 0.1, 0.1, 0.4, 0.3],
+          "homeBonus": 0
+        },
+        {
+          "id": "authoritarian",
+          "label": { "zh-HK": "嚴格權威型", "en": "Authoritarian / strict" },
+          "desc": { "zh-HK": "強調服從、紀律與成績表現，少讚美多責備。", "en": "High discipline and obedience; strong push for results with little emotional space." },
+          "weights": { "hk_1965": 38, "hk_2000": 24, "cn_urban_1965": 40, "cn_urban_2000": 26 },
+          "initDelta": [0, 5, -1, -7, -6],
+          "annualDelta": [0, 0.3, 0, -0.4, -0.2],
+          "homeBonus": 0
+        },
+        {
+          "id": "anxious",
+          "label": { "zh-HK": "焦慮催谷型", "en": "Anxious / high-pressure" },
+          "desc": { "zh-HK": "既疼愛又焦慮，緊盯補習、前途與比較，愛與壓力並存。", "en": "Deeply invested yet anxious—intensive tutoring, monitoring, and fear of falling behind." },
+          "weights": { "hk_1965": 10, "hk_2000": 20, "cn_urban_1965": 10, "cn_urban_2000": 24 },
+          "initDelta": [-2, 6, -2, -6, 2],
+          "annualDelta": [0, 0.3, -0.1, -0.4, 0],
+          "homeBonus": 0.03
+        },
+        {
+          "id": "busy",
+          "label": { "zh-HK": "忙碌放任型", "en": "Busy / hands-off" },
+          "desc": { "zh-HK": "父母為口奔馳無暇細管，你很早學會自己處理大小事。", "en": "Parents work long hours with little time to supervise; you grow independent early." },
+          "weights": { "hk_1965": 34, "hk_2000": 21, "cn_urban_1965": 32, "cn_urban_2000": 14 },
+          "initDelta": [2, -3, 0, 2, -4],
+          "annualDelta": [0.2, -0.1, 0, 0.1, -0.2],
+          "homeBonus": 0
+        }
+      ]
+    },
+    "belief": {
+      "label": { "zh-HK": "父母育兒信念", "en": "Parents' core belief" },
+      "options": [
+        {
+          "id": "academics",
+          "label": { "zh-HK": "「讀書改變命運」", "en": "“Grades decide destiny”" },
+          "desc": { "zh-HK": "深信學歷與名校是最可靠的向上階梯，願意優先投入教育。", "en": "Convinced credentials and exam success are the surest ladder upward." },
+          "weights": { "hk_1965": 26, "hk_2000": 38, "cn_urban_1965": 28, "cn_urban_2000": 42 },
+          "initDelta": [-2, 6, 0, -4, 0],
+          "annualDelta": [0, 0.3, 0, -0.2, 0],
+          "homeBonus": 0
+        },
+        {
+          "id": "stability",
+          "label": { "zh-HK": "「安穩搵食至上」", "en": "“Stability above all”" },
+          "desc": { "zh-HK": "重視鐵飯碗、儲蓄與避險，勸你早點踏實工作儲錢。", "en": "Values steady jobs, saving early, and avoiding risky detours." },
+          "weights": { "hk_1965": 36, "hk_2000": 24, "cn_urban_1965": 38, "cn_urban_2000": 22 },
+          "initDelta": [5, -1, 0, 1, 0],
+          "annualDelta": [0.3, 0, 0, 0, 0],
+          "homeBonus": 0.03
+        },
+        {
+          "id": "filial",
+          "label": { "zh-HK": "「顧家與養兒防老」", "en": "“Family duty first”" },
+          "desc": { "zh-HK": "強調一家人互相扶持，期盼你成年後承擔家用與照顧長輩。", "en": "Expects strong mutual support, monthly family allowance, and elder care." },
+          "weights": { "hk_1965": 28, "hk_2000": 16, "cn_urban_1965": 26, "cn_urban_2000": 16 },
+          "initDelta": [-2, 0, 0, -2, 6],
+          "annualDelta": [-0.3, 0, 0, -0.1, 0.4],
+          "homeBonus": 0
+        },
+        {
+          "id": "autonomy",
+          "label": { "zh-HK": "「尊重興趣與快樂成長」", "en": "“Autonomy & wellbeing”" },
+          "desc": { "zh-HK": "希望你身心健康、走出自己的路，不強迫按劇本生活。", "en": "Prioritizes mental health and personal choice over following a fixed script." },
+          "weights": { "hk_1965": 10, "hk_2000": 22, "cn_urban_1965": 8, "cn_urban_2000": 20 },
+          "initDelta": [0, -1, 3, 7, 4],
+          "annualDelta": [0, 0, 0.2, 0.4, 0.2],
+          "homeBonus": 0
+        }
+      ]
+    }
+  }
+}

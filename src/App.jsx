@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Pause, Play, RotateCcw, Minus, Plus, Copy } from 'lucide-react'
 import eraData from './data/eraData.json'
 import { t, remarks } from './i18n/translations'
-import { advance, choose, focusKeys, metricsAt, newRun, statKeys } from './engine/simulation'
+import { advance, choose, focusKeys, metricsAt, newRun, resolveOrigin, statKeys } from './engine/simulation'
+import { PixelCanvas } from './components/PixelCanvas'
+import { LifeStage } from './components/LifeStage'
+import { OriginPanel, OriginRevealModal } from './components/OriginCard'
+import { classifyDilemma, drawEventScene, drawOnboardingScene, drawReportScene } from './pixel/scenes'
 
 const STORAGE = 'between-generations-run-v1'
 const HISTORY = 'between-generations-previous-v1'
@@ -29,11 +33,11 @@ function App() {
   useEffect(() => { write('between-generations-language', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => { if (run) { write(STORAGE, run); setSaved(run) } }, [run])
   useEffect(() => {
-    if (!playing || !run || run.pending || run.milestone || run.finished) return
+    if (!playing || !run || run.pending || run.milestone || run.finished || run.originRevealed === false) return
     const timer = setInterval(() => setRun(current => advance(current)), 1800 / speed)
     return () => clearInterval(timer)
-  }, [playing, speed, run?.pending, run?.milestone, run?.finished])
-  useEffect(() => { if (run?.pending || run?.milestone || run?.finished) setPlaying(false) }, [run?.pending, run?.milestone, run?.finished])
+  }, [playing, speed, run?.pending, run?.milestone, run?.finished, run?.originRevealed])
+  useEffect(() => { if (run?.pending || run?.milestone || run?.finished || run?.originRevealed === false) setPlaying(false) }, [run?.pending, run?.milestone, run?.finished, run?.originRevealed])
   useEffect(() => {
     if (run?.finished) {
       const old = read(HISTORY)
@@ -45,6 +49,8 @@ function App() {
   }, [run?.finished])
 
   const begin = () => { setRun(newRun(region, ownBirth)); setPlaying(false) }
+  const rerollOrigin = () => setRun(current => newRun(current.region, current.ownBirth))
+  const acceptOrigin = () => setRun(current => ({ ...current, originRevealed: true }))
   const changeFocus = (key, amount) => setRun(current => {
     const used = Object.values(current.focus).reduce((a, b) => a + b, 0)
     if (current.focus[key] + amount < 0 || (amount > 0 && used >= 3)) return current
@@ -53,7 +59,9 @@ function App() {
   const completeMilestone = () => setRun(current => ({ ...current, milestone: false, finished: current.age >= 65 }))
   const respond = (labelKey, delta) => setRun(current => choose(current, { label: t[labelKey], delta }))
   const currentMetrics = run && metricsAt(run.region, run.birth + run.age)
-  const summary = run && `${label('report')} · ${label(run.region)} · ${run.birth}\n${label(run.owned ? 'owned' : 'notOwned')} · ${label('burnout')}: ${run.burnoutYear} · ${label('caregiving')}: ${run.careYears}\n${label('priceIncome')}: ${metricsAt(run.region, run.birth + 25).priceIncome.value}× (${label('estimate')})\n${run.region === 'hk' ? 'https://www.rvd.gov.hk/en/publications/' : 'https://www.stats.gov.cn/english/'}\n${label(run.ownBirth === 1965 ? 'askChild' : 'askParent')}`
+  const resolvedOrigin = run?.origin ? resolveOrigin(run.region, run.birth, run.origin) : null
+  const originLine = resolvedOrigin ? `${label('originSummaryLabel')}: ${resolvedOrigin.map(r => text(r.option.label)).join(' · ')}` : ''
+  const summary = run && `${label('report')} · ${label(run.region)} · ${run.birth}${originLine ? `\n${originLine}` : ''}\n${label(run.owned ? 'owned' : 'notOwned')} · ${label('burnout')}: ${run.burnoutYear} · ${label('caregiving')}: ${run.careYears}\n${label('priceIncome')}: ${metricsAt(run.region, run.birth + 25).priceIncome.value}× (${label('estimate')})\n${run.region === 'hk' ? 'https://www.rvd.gov.hk/en/publications/' : 'https://www.stats.gov.cn/english/'}\n${label(run.ownBirth === 1965 ? 'askChild' : 'askParent')}`
   const copySummary = async () => {
     try { await navigator.clipboard.writeText(summary); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { setCopied(false) }
   }
@@ -61,7 +69,23 @@ function App() {
   return <div className="app">
     <header className="topbar"><div className="top-inner"><button className="wordmark" onClick={() => { setRun(null); setPlaying(false) }}>{label('brand')}<span> / 兩代之間</span></button><div className="top-right"><span>{label(run?.region || region)}</span><div className="language-toggle"><button className={lang === 'zh-HK' ? 'active' : ''} onClick={() => setLang('zh-HK')}>繁/廣</button><button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button></div></div></div></header>
     {!run ? <main className="onboarding">
-      <div className="hero"><p className="eyebrow">{label('kicker')}</p><h1>{label('title')}<span>.</span></h1><p className="lead">{label('intro')}</p><div className="hero-rule"><span>1965</span><span>↔</span><span>2000</span></div></div>
+      <div className="hero">
+        <p className="eyebrow">{label('kicker')}</p>
+        <h1>{label('title')}<span>.</span></h1>
+        <p className="lead">{label('intro')}</p>
+        <div className="hero-diorama">
+          <PixelCanvas
+            width={160}
+            height={64}
+            drawKey={`onboard-${region}-${ownBirth}`}
+            fps={8}
+            ariaLabel={`${label(region)} 1965 - 2000`}
+            draw={(ctx, frame) => drawOnboardingScene(ctx, { region, ownBirth }, frame)}
+          />
+          <p className="hint">{label('dioramaCaption')}</p>
+        </div>
+        <div className="hero-rule"><span>1965</span><span>↔</span><span>2000</span></div>
+      </div>
       <section className="setup">
         <div className="field"><p className="field-label"><span>01</span> {label('language')}</p><div className="choices"><button className={lang === 'zh-HK' ? 'selected' : ''} onClick={() => setLang('zh-HK')}>繁體中文 / 廣東話</button><button className={lang === 'en' ? 'selected' : ''} onClick={() => setLang('en')}>English</button></div></div>
         <div className="field"><p className="field-label"><span>02</span> {label('region')}</p><div className="choices"><button className={region === 'hk' ? 'selected' : ''} onClick={() => setRegion('hk')}>{label('hk')}</button><button className={region === 'cn_urban' ? 'selected' : ''} onClick={() => setRegion('cn_urban')}>{label('cn_urban')}</button></div></div>
@@ -71,23 +95,84 @@ function App() {
       </section>
     </main> : run.finished ? <main className="report-page">
       <p className="eyebrow">{label('report')} / {label(run.region)}</p><h1>{run.birth} — {run.birth + 65}</h1><p className="lead">{label('reportIntro')}</p>
+      <div className="report-portrait">
+        <PixelCanvas
+          width={160}
+          height={68}
+          drawKey={`report-${run.region}-${run.birth}-${run.owned}`}
+          fps={8}
+          ariaLabel={label('portraitTitle')}
+          draw={(ctx, frame) => drawReportScene(ctx, run, frame)}
+        />
+        <span className="hint">{label('portraitTitle')} · {run.birth + 65}</span>
+      </div>
+      {originLine && <p className="report-origin-line">{originLine}</p>}
       <div className="report-grid"><div><span>01</span><strong>{label(run.owned ? 'owned' : 'notOwned')}</strong></div><div><span>02</span><strong>{run.burnoutYear}</strong><p>{label('burnout')}</p></div><div><span>03</span><strong>{run.careYears}</strong><p>{label('caregiving')}</p></div></div>
       <section className="report-section"><p className="eyebrow">{label('pressure')}</p><h2>{metricsAt(run.region, run.birth + 25).priceIncome.value}×</h2><p>{label('pressureText')} <span className="muted">{label('estimate')}</span></p><a href={run.region === 'hk' ? 'https://www.rvd.gov.hk/en/publications/' : 'https://www.stats.gov.cn/english/'} target="_blank" rel="noreferrer">{label('source')} ↗</a></section>
       <section className="quote-section"><p className="eyebrow">{label('question')}</p><blockquote>{label(run.ownBirth === 1965 ? 'askChild' : 'askParent')}</blockquote></section>
       {previous && <p className="hint">{label('previous')}: {label(previous.region)} · {previous.birth} · {label(previous.owned ? 'owned' : 'notOwned')} · {label('caregiving')}: {previous.careYears}</p>}
       <div className="actions"><button className="primary" onClick={copySummary}><Copy size={16}/> {label(copied ? 'copied' : 'copy')}</button><button className="secondary" onClick={() => { setRun(null); setPlaying(false) }}><RotateCcw size={16}/> {label('restart')}</button></div>
     </main> : <main className="game">
-      <section className="game-heading"><div><p className="eyebrow">{label(run.region)} / {run.birth} {label('born')}</p><h1>{run.birth + run.age}<span className="age"> / {run.age} {label('age')}</span></h1></div><div className="controls"><button className="primary" onClick={() => setPlaying(!playing)} disabled={!!run.pending || run.milestone}>{playing ? <Pause size={16}/> : <Play size={16}/>} {label(playing ? 'pause' : 'play')}</button><button className="secondary" onClick={() => setRun(current => advance(current))} disabled={!!run.pending || run.milestone}>{label('next')} →</button><div className="speeds">{[1, 2, 4].map(n => <button key={n} className={speed === n ? 'active' : ''} onClick={() => setSpeed(n)}>{n}×</button>)}</div></div></section>
+      <section className="game-heading"><div><p className="eyebrow">{label(run.region)} / {run.birth} {label('born')}</p><h1>{run.birth + run.age}<span className="age"> / {run.age} {label('age')}</span></h1></div><div className="controls"><button className="primary" onClick={() => setPlaying(!playing)} disabled={!!run.pending || run.milestone || run.originRevealed === false}>{playing ? <Pause size={16}/> : <Play size={16}/>} {label(playing ? 'pause' : 'play')}</button><button className="secondary" onClick={() => setRun(current => advance(current))} disabled={!!run.pending || run.milestone || run.originRevealed === false}>{label('next')} →</button><div className="speeds">{[1, 2, 4].map(n => <button key={n} className={speed === n ? 'active' : ''} onClick={() => setSpeed(n)}>{n}×</button>)}</div></div></section>
       <div className="game-grid"><div className="main-column">
+        <LifeStage run={run} lang={lang} label={label} text={text} />
         <section className="panel stats"><div className="section-title"><h2>{label('focus')}</h2><span>01</span></div><p className="hint">{label('focusHelp')}</p><div className="focus-list">{focusKeys.map(key => <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{run.focus[key]}</strong><button aria-label={`${label(key)} +`} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>)}</div></section>
         <section className="panel timeline"><div className="section-title"><h2>{label('timeline')}</h2><span>02</span></div>{run.log.length ? run.log.map((entry, index) => <div className="log-entry" key={index}><time>{entry.year}</time><p>{text(entry.text)}</p></div>) : <p className="hint">{label('timelineEmpty')}</p>}</section>
       </div><aside>
+        <OriginPanel run={run} label={label} text={text} />
         <section className="panel stat-panel"><div className="section-title"><h2>{lang === 'zh-HK' ? '生活狀態' : 'Life indicators'}</h2><span>03</span></div>{statKeys.map((key, index) => <div className="stat" key={key}><div><span>{label(key)}</span><b>{Math.round(run.stats[index])}</b></div><div className="bar"><i style={{ width: `${run.stats[index]}%` }}/></div></div>)}<p className="hint">{label('bandwidth')}</p></section>
         <section className="panel data-panel"><div className="section-title"><h2>{label('context')}</h2><span>04</span></div><p className="hint">{text(eraData.note)}</p><div className="metrics">{Object.entries(currentMetrics).filter(([key]) => !['wageIndex', 'priceIndex'].includes(key)).map(([key, metric]) => <div key={key} title={`${metric.source} · ${metric.confidence}`}><span>{label(key)}</span><strong>{metric.value}{metric.unit}</strong></div>)}</div><p className="hint">{label('estimate')} · {label('source')}: {run.region === 'hk' ? <><a href="https://www.censtatd.gov.hk/en/" target="_blank" rel="noreferrer">C&amp;SD</a> / <a href="https://www.rvd.gov.hk/en/publications/" target="_blank" rel="noreferrer">RVD</a> / <a href="https://www.hkma.gov.hk/" target="_blank" rel="noreferrer">HKMA</a></> : <><a href="https://www.stats.gov.cn/english/" target="_blank" rel="noreferrer">NBS</a> / <a href="https://www.pbc.gov.cn/en/" target="_blank" rel="noreferrer">PBOC</a> / <a href="https://en.moe.gov.cn/" target="_blank" rel="noreferrer">MOE</a></>}</p><p className="hint">{label('officialReference')}: <a href={eraData[run.region].officialReference.source} target="_blank" rel="noreferrer">{text(eraData[run.region].officialReference.label)} · {eraData[run.region].officialReference.value.toLocaleString(lang)}</a></p><Sparkline region={run.region} label={label}/></section>
         <p className="hint">{label('saved')}</p>
       </aside></div>
+      {run.origin && run.originRevealed === false && <OriginRevealModal run={run} label={label} text={text} onReroll={rerollOrigin} onAccept={acceptOrigin} />}
       {(run.pending || run.milestone) && <div className="overlay"><div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        {run.pending?.type === 'dilemma' ? <><p className="eyebrow">{label('dilemma')} / {run.birth + run.age}</p><h2 id="modal-title">{text(run.pending.card.title)}</h2><p>{text(run.pending.card.text)}</p><div className="modal-options">{run.pending.card.options.map((option, i) => <button key={i} onClick={() => setRun(current => choose(current, option))}>{text(option.label)} <ArrowRight size={16}/></button>)}</div></> : run.pending?.type === 'remark' ? <><p className="eyebrow">{label('misunderstanding')}</p><h2 id="modal-title" className="remark">{text(remarks[run.birth])}</h2><div className="modal-options"><button onClick={() => respond('swallow', [0, 0, 0, -4, 1])}>{label('swallow')} <ArrowRight size={16}/></button><button onClick={() => respond('argue', [0, 0, 0, -2, -5])}>{label('argue')} <ArrowRight size={16}/></button><button onClick={() => respond('explain', [0, 0, 0, -3, 3])}>{label('explain')} <ArrowRight size={16}/></button></div></> : <><p className="eyebrow">{label('reality')} / {run.age} {label('age')}</p><h2 id="modal-title">{label('reality')}</h2><p>{label('realityText')}</p><div className="comparison">{[run.birth, run.ownBirth].map((birth, i) => { const m = metricsAt(run.region, birth + run.age); const income = Math.round(100 * m.graduateLiving.value * (0.6 + run.stats[1] / 125 + run.focus.grind * 0.03) * (1 - (m.rentWage.value + m.filial.value) / 100)); return <div key={birth}><span>{label(i ? 'yours' : 'lived')} · {birth + run.age}</span><strong>{income}</strong><small>{label('remainingIncome')}</small><p>{label('priceIncome')}: {m.priceIncome.value}×<br/>{label('rentWage')}: {m.rentWage.value}%</p></div> })}</div><p className="hint">{label('effortComparison')} {text(eraData.note)}</p><button className="primary wide" onClick={completeMilestone}>{label('continue')} <ArrowRight size={16}/></button></>}
+        {run.pending?.type === 'dilemma' ? <>
+          <p className="eyebrow">{label('dilemma')} / {run.birth + run.age}</p>
+          <div className="modal-art">
+            <PixelCanvas
+              width={128}
+              height={56}
+              drawKey={`dilemma-${run.region}-${run.birth}-${run.age}`}
+              fps={8}
+              ariaLabel={text(run.pending.card.title)}
+              draw={(ctx, frame) => drawEventScene(ctx, classifyDilemma(run.pending.card), { region: run.region, year: run.birth + run.age, age: run.age, birth: run.birth }, frame)}
+            />
+          </div>
+          <h2 id="modal-title">{text(run.pending.card.title)}</h2>
+          <p>{text(run.pending.card.text)}</p>
+          <div className="modal-options">{run.pending.card.options.map((option, i) => <button key={i} onClick={() => setRun(current => choose(current, option))}>{text(option.label)} <ArrowRight size={16}/></button>)}</div>
+        </> : run.pending?.type === 'remark' ? <>
+          <p className="eyebrow">{label('misunderstanding')}</p>
+          <div className="modal-art">
+            <PixelCanvas
+              width={128}
+              height={56}
+              drawKey={`remark-${run.region}-${run.birth}-${run.age}`}
+              fps={8}
+              ariaLabel={label('misunderstanding')}
+              draw={(ctx, frame) => drawEventScene(ctx, 'remark', { region: run.region, year: run.birth + run.age, age: run.age, birth: run.birth }, frame)}
+            />
+          </div>
+          <h2 id="modal-title" className="remark">{text(remarks[run.birth])}</h2>
+          <div className="modal-options"><button onClick={() => respond('swallow', [0, 0, 0, -4, 1])}>{label('swallow')} <ArrowRight size={16}/></button><button onClick={() => respond('argue', [0, 0, 0, -2, -5])}>{label('argue')} <ArrowRight size={16}/></button><button onClick={() => respond('explain', [0, 0, 0, -3, 3])}>{label('explain')} <ArrowRight size={16}/></button></div>
+        </> : <>
+          <p className="eyebrow">{label('reality')} / {run.age} {label('age')}</p>
+          <div className="modal-art">
+            <PixelCanvas
+              width={128}
+              height={56}
+              drawKey={`milestone-${run.region}-${run.birth}-${run.age}`}
+              fps={8}
+              ariaLabel={label('reality')}
+              draw={(ctx, frame) => drawEventScene(ctx, 'milestone', { region: run.region, year: run.birth + run.age, age: run.age, birth: run.birth }, frame)}
+            />
+          </div>
+          <h2 id="modal-title">{label('reality')}</h2>
+          <p>{label('realityText')}</p>
+          <div className="comparison">{[run.birth, run.ownBirth].map((birth, i) => { const m = metricsAt(run.region, birth + run.age); const income = Math.round(100 * m.graduateLiving.value * (0.6 + run.stats[1] / 125 + run.focus.grind * 0.03) * (1 - (m.rentWage.value + m.filial.value) / 100)); return <div key={birth}><span>{label(i ? 'yours' : 'lived')} · {birth + run.age}</span><strong>{income}</strong><small>{label('remainingIncome')}</small><p>{label('priceIncome')}: {m.priceIncome.value}×<br/>{label('rentWage')}: {m.rentWage.value}%</p></div> })}</div>
+          <p className="hint">{label('effortComparison')} {text(eraData.note)}</p>
+          <button className="primary wide" onClick={completeMilestone}>{label('continue')} <ArrowRight size={16}/></button>
+        </>}
       </div></div>}
     </main>}
     <footer><span>BETWEEN GENERATIONS / 兩代之間</span><span>HK · CN</span></footer>
