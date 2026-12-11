@@ -90,6 +90,8 @@ export const t = {
   notAdmitted: { 'zh-HK': '你未能取得大學學額，仍可從工作或其他訓練中學習。', en: 'You do not obtain a university place; work and other training remain paths to learning.' },
   liveScene: { 'zh-HK': '此刻生活畫面', en: 'Life in the moment' },
   sceneHint: { 'zh-HK': '畫面會隨年代、精力分配與身心狀態即時繪製變化。', en: 'The scene updates live with your era, focus, housing and wellbeing.' },
+  stage_baby: { 'zh-HK': '嬰幼兒時期', en: 'Early childhood' },
+  stage_child: { 'zh-HK': '童年求學', en: 'Childhood' },
   stage_youth: { 'zh-HK': '求學與起步', en: 'Youth' },
   stage_youngAdult: { 'zh-HK': '初入社會', en: 'Early adulthood' },
   stage_midlife: { 'zh-HK': '中年承擔', en: 'Midlife' },
@@ -120,7 +122,9 @@ export const t = {
   echoTag: { 'zh-HK': '因果迴響', en: 'Echo of past choice' },
   turningPoints: { 'zh-HK': '改變這段人生的關鍵選擇', en: 'Turning points that shaped this life' },
   ongoing: { 'zh-HK': '長期', en: 'Ongoing' },
-  yearsLeft: { 'zh-HK': '年', en: 'yrs' }
+  yearsLeft: { 'zh-HK': '年', en: 'yrs' },
+  bornLog: { 'zh-HK': '你在這一年出生，人生從這個家庭開始。', en: 'You were born in this year; your story begins in this household.' },
+  comingOfAge: { 'zh-HK': '十六歲：開始步入成人世界，學業、生計與家庭責任逐漸擺在眼前。', en: 'Age 16: Stepping toward adulthood—exams, living costs, and family duties begin to weigh in.' }
 }
 
 export const shocks = [

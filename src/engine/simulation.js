@@ -75,10 +75,10 @@ export function newRun(region, birth, customOrigin = null, random = Math.random)
   const { initDelta } = originEffects(region, birth, origin)
   const stats = applyDelta([50, 45, 70, 65, 60], initDelta)
   return {
-    region, ownBirth, birth, age: 16, stats, origin, originRevealed: false,
+    region, ownBirth, birth, age: 0, stats, origin, originRevealed: false,
     traits: [], scheduledEvents: [], choicesHistory: [],
-    focus: { grind: 1, study: 1, save: 0, family: 0, rest: 1 },
-    log: [], owned: false, careYears: 0, lowestMental: stats[3], burnoutYear: birth + 16,
+    focus: { grind: 0, study: 1, save: 0, family: 1, rest: 1 },
+    log: [{ year: birth, text: t.bornLog }], owned: false, careYears: 0, lowestMental: stats[3], burnoutYear: birth,
     pending: null, milestone: false, finished: false
   }
 }
@@ -124,27 +124,35 @@ export function advance(run, random = Math.random) {
   const age = run.age + 1
   const year = run.birth + age
   const metrics = metricsAt(run.region, year)
+  const isChild = age < 16
+  const scale = isChild ? 0.45 : 1
   let stats = [...run.stats]
   let traits = (run.traits || []).filter(tr => !tr.expiresAge || age < tr.expiresAge)
   let scheduledEvents = [...(run.scheduledEvents || [])]
 
   for (const key of focusKeys) {
-    stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key]))
+    stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key] * scale))
   }
   // Family background (出身) exerts a persistent, subtle structural nudge each year.
   if (run.origin) {
     const { annualDelta } = originEffects(run.region, run.birth, run.origin)
-    stats = applyDelta(stats, annualDelta)
+    stats = applyDelta(stats, annualDelta.map(v => v * (isChild ? 0.65 : 1)))
   }
   // Active traits from past choices shape annual growth, rent burden, and job security.
   const mods = traitModifiers({ ...run, age, traits })
   stats = applyDelta(stats, mods.annualDelta)
 
-  // Living costs and insecurity make the same effort yield different outcomes across eras.
-  const effectiveRent = metrics.rentWage.value * mods.rentMult
-  stats = applyDelta(stats, [1.5 - effectiveRent / 20 - metrics.filial.value / 30, 0, age > 50 ? -1 : 0, -0.5, 0])
-
   let log = [...run.log]
+
+  if (age === 16) {
+    log.unshift({ year, text: t.comingOfAge })
+  }
+
+  // Adult living costs, rent, filial allowance, and job insecurity start at age 16.
+  if (!isChild) {
+    const effectiveRent = metrics.rentWage.value * mods.rentMult
+    stats = applyDelta(stats, [1.5 - effectiveRent / 20 - metrics.filial.value / 30, 0, age > 50 ? -1 : 0, -0.5, 0])
+  }
 
   // Fire any delayed consequences from earlier choices.
   const dueEvents = scheduledEvents.filter(ev => ev.triggerAge === age)
@@ -156,7 +164,7 @@ export function advance(run, random = Math.random) {
     }
   }
 
-  if (random() * 100 > Math.min(96, metrics.security.value + stats[1] / 5 + mods.securityBonus)) {
+  if (!isChild && random() * 100 > Math.min(96, metrics.security.value + stats[1] / 5 + mods.securityBonus)) {
     stats = applyDelta(stats, [-3, -1, 0, -1, 0])
     log.unshift({ year, text: t.jobLoss })
   }

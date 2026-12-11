@@ -33,7 +33,7 @@ export function OriginRevealModal({ run, label, text, onReroll, onAccept }) {
               drawEventScene(
                 ctx,
                 'origin',
-                { region: run.region, year: run.birth + 16, age: 16, birth: run.birth, origin: run.origin },
+                { region: run.region, year: run.birth, age: 0, birth: run.birth, origin: run.origin },
                 frame
               )
             }

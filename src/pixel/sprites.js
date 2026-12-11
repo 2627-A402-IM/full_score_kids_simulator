@@ -1,6 +1,8 @@
 import { CHAR_COLORS, drawBitmap, hline, px, rect, vline } from './palette'
 
 export function getLifeStage(age) {
+  if (age < 5) return 'baby'
+  if (age < 13) return 'child'
   if (age < 22) return 'youth'
   if (age < 35) return 'youngAdult'
   if (age < 52) return 'midlife'
@@ -45,14 +47,37 @@ export function drawPerson(ctx, cx, bottomY, options = {}) {
     isChildCompanion = false,
   } = options
 
-  const stage = isElderCompanion ? 'senior' : isChildCompanion ? 'youth' : getLifeStage(age)
+  const stage = isElderCompanion ? 'senior' : isChildCompanion ? 'child' : getLifeStage(age)
   const bob = Math.floor(frame / 4) % 2 === 0 ? 0 : -1
   const blink = frame % 28 === 0
   const walkStep = activity === 'grind' || activity === 'family' ? Math.floor(frame / 3) % 2 : 0
-  const scaleH = isChildCompanion ? -3 : 0
 
   const x = Math.floor(cx)
   const y = Math.floor(bottomY) + bob
+
+  // Baby / toddler (ages 0-4): tiny swaddled/toddler sprite
+  if (stage === 'baby') {
+    rect(ctx, x - 3, bottomY, 6, 1, 'rgba(20, 30, 26, 0.24)')
+    // Tiny legs/booties
+    rect(ctx, x - 2, y - 3, 2, 2, '#d8b79e')
+    rect(ctx, x + 1, y - 3, 2, 2, '#d8b79e')
+    // Cozy romper / swaddle
+    rect(ctx, x - 3, y - 7, 6, 4, '#d98a76')
+    rect(ctx, x - 1, y - 7, 2, 2, '#f6f4ee')
+    // Round baby head
+    rect(ctx, x - 3, y - 12, 6, 5, CHAR_COLORS.skin)
+    rect(ctx, x - 2, y - 13, 4, 1, CHAR_COLORS.hairYoung)
+    px(ctx, x, y - 12, CHAR_COLORS.hairYoung)
+    if (!blink) {
+      px(ctx, x - 1, y - 10, '#202926')
+      px(ctx, x + 1, y - 10, '#202926')
+    }
+    px(ctx, x - 2, y - 9, CHAR_COLORS.blush)
+    px(ctx, x + 2, y - 9, CHAR_COLORS.blush)
+    return
+  }
+
+  const scaleH = stage === 'child' ? -3 : 0
 
   // Hair color by age
   const hairColor =
@@ -67,7 +92,10 @@ export function drawPerson(ctx, cx, bottomY, options = {}) {
   // Outfit colors by era & age
   let topColor = CHAR_COLORS.hoodie20s
   let innerColor = CHAR_COLORS.shirt80s
-  if (stage === 'senior') {
+  if (stage === 'child') {
+    topColor = year < 1995 ? '#e8e4d5' : '#587867'
+    innerColor = '#f6f4ee'
+  } else if (stage === 'senior') {
     topColor = CHAR_COLORS.cardigan
     innerColor = CHAR_COLORS.shirt80s
   } else if (year < 1995) {
@@ -97,6 +125,10 @@ export function drawPerson(ctx, cx, bottomY, options = {}) {
   const slouch = mood === 'strained' ? 1 : 0
   const torsoTop = y - 13 - scaleH + slouch
   rect(ctx, x - 4, torsoTop, 8, 7, topColor)
+  // School backpack for child/youth
+  if (stage === 'child') {
+    rect(ctx, facing > 0 ? x - 6 : x + 4, torsoTop + 1, 2, 5, '#b65c4e')
+  }
   // Collar / shirt detail
   rect(ctx, x - 1, torsoTop, 2, 3, innerColor)
   if (stage === 'midlife' || (stage === 'youngAdult' && activity === 'grind')) {

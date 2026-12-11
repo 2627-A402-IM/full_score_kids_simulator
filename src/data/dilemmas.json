@@ -1,5 +1,246 @@
 [
   {
+    "region": "hk", "birth": 1965, "age": 6,
+    "title": { "zh-HK": "小學放學後", "en": "After primary school" },
+    "text": { "zh-HK": "七十年代初，家裏放滿膠花或車衣手作。放學後的時間，該溫習還是幫手？", "en": "In the early 1970s, plastic flowers and piecework fill the flat. Spend afternoons studying or helping?" },
+    "options": [
+      {
+        "label": { "zh-HK": "放學先專心讀書", "en": "Focus on schoolwork first" },
+        "delta": [-2, 4, 0, -1, -2],
+        "trait": {
+          "id": "hk65_child_study",
+          "label": { "zh-HK": "打好讀書底子", "en": "Early academic foundation" },
+          "effectText": { "zh-HK": "未來10年學業穩步領先，提高日後升學機會", "en": "Steadier academic growth & +8 university odds" },
+          "annualDelta": [0, 0.4, 0, 0, 0],
+          "uniBonus": 8,
+          "duration": 12
+        }
+      },
+      {
+        "label": { "zh-HK": "幫屋企穿膠花幫補", "en": "Help with home piecework" },
+        "delta": [4, -1, -1, -1, 5],
+        "trait": {
+          "id": "hk65_child_help",
+          "label": { "zh-HK": "自小懂事顧家", "en": "Early household helper" },
+          "effectText": { "zh-HK": "家境稍緩、與家人感情深厚，但少了一些溫習時間", "en": "Modest family cushion & strong bond, less study time" },
+          "annualDelta": [0.3, 0, 0, 0, 0.4],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 1965, "age": 12,
+    "title": { "zh-HK": "升中抉擇", "en": "Entering secondary school" },
+    "text": { "zh-HK": "升中競爭激烈，名校學費與車馬費是一筆長期開支。", "en": "Secondary places are competitive; a grammar school means higher fees and commute costs." },
+    "options": [
+      {
+        "label": { "zh-HK": "拼入英文文法中學", "en": "Push for a grammar school" },
+        "delta": [-4, 5, -1, -3, 0],
+        "trait": {
+          "id": "hk65_grammar",
+          "label": { "zh-HK": "文法中學基礎", "en": "Grammar school track" },
+          "effectText": { "zh-HK": "提高會考與大學升學機會，但壓力較大", "en": "+10 university odds & stronger English/career prep" },
+          "annualDelta": [0, 0.5, 0, -0.2, 0],
+          "uniBonus": 10,
+          "duration": 8
+        }
+      },
+      {
+        "label": { "zh-HK": "入讀就近實用中學", "en": "Attend a nearby practical school" },
+        "delta": [3, 1, 2, 2, 1],
+        "trait": {
+          "id": "hk65_practical",
+          "label": { "zh-HK": "就近務實成長", "en": "Practical schooling" },
+          "effectText": { "zh-HK": "省下學費車資、少年身心較輕鬆", "en": "Saves costs & preserves teenage wellbeing" },
+          "annualDelta": [0.3, 0, 0.2, 0.2, 0],
+          "duration": 8
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 6,
+    "title": { "zh-HK": "起跑線與興趣班", "en": "Tutoring and the starting line" },
+    "text": { "zh-HK": "同學放學排滿補習、鋼琴和英文班。要跟上節奏，還是留白玩樂？", "en": "Classmates pack their afternoons with tutoring and piano. Join the race or keep free time?" },
+    "options": [
+      {
+        "label": { "zh-HK": "報滿補習與才藝班", "en": "Pack schedule with classes" },
+        "delta": [-5, 5, -2, -4, 0],
+        "trait": {
+          "id": "hk00_cram_kid",
+          "label": { "zh-HK": "高強度補習起步", "en": "Intensive early tutoring" },
+          "effectText": { "zh-HK": "學業基礎紮實、升學優勢高，但童年較易疲憊", "en": "+10 university odds & academic edge, drains mental space" },
+          "annualDelta": [-0.2, 0.45, -0.1, -0.25, 0],
+          "uniBonus": 10,
+          "duration": 12
+        }
+      },
+      {
+        "label": { "zh-HK": "保留放學玩樂時間", "en": "Protect playtime and rest" },
+        "delta": [2, -1, 3, 5, 3],
+        "trait": {
+          "id": "hk00_free_kid",
+          "label": { "zh-HK": "自在童年節奏", "en": "Balanced childhood" },
+          "effectText": { "zh-HK": "身心韌性與親子關係更健康，但升學起跑線較後", "en": "Stronger mental health & family bond, slower early academics" },
+          "annualDelta": [0, 0, 0.25, 0.35, 0.2],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "hk", "birth": 2000, "age": 12,
+    "title": { "zh-HK": "升中派位與補習", "en": "Secondary banding & pressure" },
+    "text": { "zh-HK": "呈分試決定中學組別。為了衝刺 Band 1，全家都要進入作戰狀態。", "en": "School banding shapes your next six years. Pushing for Band 1 puts the whole home on edge." },
+    "options": [
+      {
+        "label": { "zh-HK": "全力催谷衝 Band 1", "en": "Push all-out for Band 1" },
+        "delta": [-4, 6, -2, -4, -1],
+        "trait": {
+          "id": "hk00_band1",
+          "label": { "zh-HK": "名校高壓環境", "en": "Band-1 competitive track" },
+          "effectText": { "zh-HK": "顯著提升大學入學率，但中學六年精神負荷重", "en": "+12 university odds, sustained academic stress" },
+          "annualDelta": [0, 0.5, -0.1, -0.3, 0],
+          "uniBonus": 12,
+          "duration": 7
+        }
+      },
+      {
+        "label": { "zh-HK": "選讀氣氛溫和的鄰近中學", "en": "Pick a balanced local school" },
+        "delta": [1, 1, 2, 4, 2],
+        "trait": {
+          "id": "hk00_local_sec",
+          "label": { "zh-HK": "舒心成長環境", "en": "Supportive local school" },
+          "effectText": { "zh-HK": "少年期心理狀態平穩、人際與家庭關係較佳", "en": "Steadier teenage mental health & family harmony" },
+          "annualDelta": [0, 0.1, 0.2, 0.35, 0.2],
+          "duration": 7
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 6,
+    "title": { "zh-HK": "大院裏的童年", "en": "Childhood in the courtyard" },
+    "text": { "zh-HK": "父母在工廠輪班，放學後你要自己安排時間，也要照看年幼的弟妹。", "en": "Parents work factory shifts; after school you juggle books and watching younger siblings." },
+    "options": [
+      {
+        "label": { "zh-HK": "借書自學打好基礎", "en": "Borrow books and study" },
+        "delta": [0, 4, 0, 1, -1],
+        "trait": {
+          "id": "cn65_child_books",
+          "label": { "zh-HK": "嗜書自學習慣", "en": "Self-taught reader" },
+          "effectText": { "zh-HK": "為日後恢復高考悄悄累積底氣", "en": "Quietly builds +8 university odds for later exams" },
+          "annualDelta": [0, 0.4, 0, 0.1, 0],
+          "uniBonus": 8,
+          "duration": 12
+        }
+      },
+      {
+        "label": { "zh-HK": "幫手照顧弟妹與家務", "en": "Help care for siblings" },
+        "delta": [2, 0, 1, 0, 5],
+        "trait": {
+          "id": "cn65_child_kin",
+          "label": { "zh-HK": "大院裏的頂樑柱", "en": "Dependable older sibling" },
+          "effectText": { "zh-HK": "自小練就獨立與人情味，家庭紐帶非常牢固", "en": "Builds early independence & lasting family bond" },
+          "annualDelta": [0.2, 0, 0.1, 0, 0.45],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 1965, "age": 12,
+    "title": { "zh-HK": "一九七七：恢復高考的消息", "en": "1977: News of Gaokao's return" },
+    "text": { "zh-HK": "全國恢復高考的消息傳遍大街小巷。讀書重新成為改變命運的可能。", "en": "News spreads that the Gaokao has returned—schooling can once again change a life's path." },
+    "options": [
+      {
+        "label": { "zh-HK": "立志補回數理課本", "en": "Commit to catching up on textbooks" },
+        "delta": [-2, 6, -1, -2, 0],
+        "trait": {
+          "id": "cn65_77_spark",
+          "label": { "zh-HK": "趕上恢復高考浪潮", "en": "1977 academic awakening" },
+          "effectText": { "zh-HK": "大幅提升五年後高考競爭力", "en": "+12 university odds & faster teen learning" },
+          "annualDelta": [0, 0.55, 0, -0.15, 0],
+          "uniBonus": 12,
+          "duration": 7
+        }
+      },
+      {
+        "label": { "zh-HK": "順其自然，學門實用技術", "en": "Stay practical and learn a craft" },
+        "delta": [3, 1, 2, 2, 1],
+        "trait": {
+          "id": "cn65_craft_teen",
+          "label": { "zh-HK": "踏實技術興趣", "en": "Practical craft focus" },
+          "effectText": { "zh-HK": "少年期身心安穩，未來較快融入工廠與單位", "en": "Calmer teen years & +6 job security later" },
+          "annualDelta": [0.25, 0.1, 0.2, 0.2, 0],
+          "securityBonus": 6,
+          "duration": 9
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 6,
+    "title": { "zh-HK": "奧數與興趣班", "en": "Olympiad math & weekend classes" },
+    "text": { "zh-HK": "二〇〇六年，城市家長開始為獨生子女報讀奧數、英語與特長班。", "en": "In 2006, urban parents fill weekends with Olympiad math, English, and enrichment classes." },
+    "options": [
+      {
+        "label": { "zh-HK": "週末排滿奧數與英語班", "en": "Fill weekends with Olympiad & English" },
+        "delta": [-5, 5, -2, -4, 0],
+        "trait": {
+          "id": "cn00_olympiad",
+          "label": { "zh-HK": "奧數特長起步", "en": "Early Olympiad track" },
+          "effectText": { "zh-HK": "學業領跑、提高重點校與大學機會，但童年壓力大", "en": "+10 university odds & academic lead, heavy early pressure" },
+          "annualDelta": [-0.2, 0.45, -0.1, -0.25, 0],
+          "uniBonus": 10,
+          "duration": 12
+        }
+      },
+      {
+        "label": { "zh-HK": "只選一項真心喜歡的興趣", "en": "Pick just one hobby you love" },
+        "delta": [2, 0, 3, 5, 3],
+        "trait": {
+          "id": "cn00_hobby_kid",
+          "label": { "zh-HK": "保留童心與熱愛", "en": "Curiosity-led childhood" },
+          "effectText": { "zh-HK": "心理能量充沛、與父母關係親近", "en": "Higher mental resilience & warm family bond" },
+          "annualDelta": [0, 0.05, 0.25, 0.35, 0.2],
+          "duration": 10
+        }
+      }
+    ]
+  },
+  {
+    "region": "cn_urban", "birth": 2000, "age": 12,
+    "title": { "zh-HK": "小升初與重點班", "en": "Key-school entrance" },
+    "text": { "zh-HK": "進入重點中學實驗班，往往被視為考上好大學的門票。", "en": "A seat in a key middle school's top class is widely seen as the ticket to a top university." },
+    "options": [
+      {
+        "label": { "zh-HK": "全力衝刺重點實驗班", "en": "Push into the key experimental class" },
+        "delta": [-4, 6, -2, -4, -1],
+        "trait": {
+          "id": "cn00_key_school",
+          "label": { "zh-HK": "重點中學快車道", "en": "Key-school fast lane" },
+          "effectText": { "zh-HK": "顯著提高高考與本科錄取機會，但作息緊繃", "en": "+12 university odds, tight teen schedule & stress" },
+          "annualDelta": [0, 0.5, -0.1, -0.3, 0],
+          "uniBonus": 12,
+          "duration": 7
+        }
+      },
+      {
+        "label": { "zh-HK": "就近入讀普通中學", "en": "Attend a regular neighborhood school" },
+        "delta": [1, 1, 2, 4, 2],
+        "trait": {
+          "id": "cn00_regular_mid",
+          "label": { "zh-HK": "平穩中學步調", "en": "Steady neighborhood school" },
+          "effectText": { "zh-HK": "睡眠與心理健康較佳，避免過早內耗", "en": "Better sleep & mental balance through teen years" },
+          "annualDelta": [0, 0.1, 0.2, 0.35, 0.2],
+          "duration": 7
+        }
+      }
+    ]
+  },
+  {
     "region": "hk", "birth": 1965, "age": 17,
     "title": { "zh-HK": "會考之後", "en": "After the HKCEE" },
     "text": { "zh-HK": "大學學額稀少。一次考試決定不了你的能力，卻限制了下一步。", "en": "University places are scarce. One exam cannot measure your ability, but it narrows your next step." },

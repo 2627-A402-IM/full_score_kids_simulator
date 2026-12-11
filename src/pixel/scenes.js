@@ -5,7 +5,7 @@ export function classifyDilemma(card) {
   if (!card) return 'work'
   const en = (card.title?.en || '').toLowerCase()
   const age = card.age
-  if (en.includes('hkcee') || en.includes('dse') || en.includes('gaokao') || en.includes('exam') || en.includes('retrain')) {
+  if (en.includes('hkcee') || en.includes('dse') || en.includes('gaokao') || en.includes('exam') || en.includes('retrain') || en.includes('tutoring') || en.includes('school') || en.includes('olympiad') || en.includes('secondary')) {
     return 'exam'
   }
   if (en.includes('housing') || en.includes('buying') || en.includes('rent') || en.includes('ownership') || en.includes('mortgage')) {
@@ -14,10 +14,11 @@ export function classifyDilemma(card) {
   if (en.includes('sars') || en.includes('care') || en.includes('hospital') || en.includes('medical')) {
     return 'care'
   }
-  if (en.includes('allowance') || en.includes('education') || en.includes('4-2-1') || en.includes('family')) {
+  if (en.includes('allowance') || en.includes('education') || en.includes('4-2-1') || en.includes('family') || en.includes('childhood') || en.includes('home')) {
     return 'family'
   }
-  if (age === 17) return 'exam'
+  if (age === 17 || age === 12) return 'exam'
+  if (age === 6) return 'family'
   return 'work'
 }
 
@@ -298,20 +299,21 @@ export function drawLifeScene(ctx, state, frame) {
     rect(ctx, 123 + sway, groundY - 27, 11, 4, '#6f9179')
   }
 
-  // Family companion when focusing on family or high bond
-  const showFamily = focus.family > 0 || stats[4] >= 72
+  // Family companion when young child (with parent), focusing on family, or high bond
+  const showFamily = age < 13 || focus.family > 0 || stats[4] >= 72
   if (showFamily) {
-    const isElder = age >= 38
+    const isParentForChild = age < 13
+    const isElder = !isParentForChild && age >= 38
     drawPerson(ctx, 98, groundY + 7, {
-      age: isElder ? 72 : 18,
+      age: isParentForChild ? 30 + age : isElder ? 72 : 18,
       year,
-      activity: 'rest',
+      activity: isParentForChild ? 'family' : 'rest',
       mood: 'bright',
       frame: frame + 3,
       facing: -1,
       wearMask,
       isElderCompanion: isElder,
-      isChildCompanion: !isElder && age >= 30,
+      isChildCompanion: !isParentForChild && !isElder && age >= 30,
     })
     // Small floating heart between them
     if (frame % 16 < 10) {
@@ -483,22 +485,22 @@ export function drawEventScene(ctx, eventType, context, frame) {
     const childMood = style === 'authoritative' ? 'bright' : style === 'authoritarian' || style === 'anxious' ? 'tired' : 'steady'
     const parentAct = style === 'busy' ? 'grind' : style === 'authoritative' ? 'family' : 'rest'
 
-    // Draw family members based on structure
+    // Draw family members based on structure (protagonist is born at age 0)
     if (struct === 'divorced') {
-      // Single parent + child closer together
-      drawPerson(ctx, 50, 48, { age: 42, year, activity: parentAct, mood: parentMood, frame, facing: 1 })
-      drawPerson(ctx, 74, 48, { age: 16, year, activity: 'study', mood: childMood, frame: frame + 3, facing: -1, isChildCompanion: true })
+      // Single parent + newborn baby
+      drawPerson(ctx, 50, 48, { age: 30, year, activity: parentAct, mood: parentMood, frame, facing: 1 })
+      drawPerson(ctx, 72, 48, { age: 0, year, activity: 'rest', mood: childMood, frame: frame + 3, facing: -1 })
     } else if (struct === 'extended') {
-      // Elder grandparent + two parents + child
-      drawPerson(ctx, 30, 48, { age: 72, year, activity: 'rest', mood: 'bright', frame: frame + 2, facing: 1, isElderCompanion: true })
-      drawPerson(ctx, 52, 48, { age: 44, year, activity: parentAct, mood: parentMood, frame, facing: 1 })
-      drawPerson(ctx, 72, 48, { age: 16, year, activity: 'study', mood: childMood, frame: frame + 4, facing: -1, isChildCompanion: true })
-      drawPerson(ctx, 92, 48, { age: 42, year, activity: 'family', mood: parentMood, frame: frame + 1, facing: -1 })
+      // Elder grandparent + two parents + newborn baby
+      drawPerson(ctx, 30, 48, { age: 60, year, activity: 'rest', mood: 'bright', frame: frame + 2, facing: 1, isElderCompanion: true })
+      drawPerson(ctx, 52, 48, { age: 30, year, activity: parentAct, mood: parentMood, frame, facing: 1 })
+      drawPerson(ctx, 72, 48, { age: 0, year, activity: 'rest', mood: childMood, frame: frame + 4, facing: -1 })
+      drawPerson(ctx, 92, 48, { age: 29, year, activity: 'family', mood: parentMood, frame: frame + 1, facing: -1 })
     } else {
-      // Two-parent nuclear family
-      drawPerson(ctx, 42, 48, { age: 44, year, activity: parentAct, mood: parentMood, frame, facing: 1 })
-      drawPerson(ctx, 64, 48, { age: 16, year, activity: 'study', mood: childMood, frame: frame + 3, facing: 1, isChildCompanion: true })
-      drawPerson(ctx, 86, 48, { age: 42, year, activity: 'family', mood: parentMood, frame: frame + 2, facing: -1 })
+      // Two-parent nuclear family + newborn baby
+      drawPerson(ctx, 42, 48, { age: 30, year, activity: parentAct, mood: parentMood, frame, facing: 1 })
+      drawPerson(ctx, 64, 48, { age: 0, year, activity: 'rest', mood: childMood, frame: frame + 3, facing: 1 })
+      drawPerson(ctx, 86, 48, { age: 29, year, activity: 'family', mood: parentMood, frame: frame + 2, facing: -1 })
     }
 
     if (style === 'authoritative' && frame % 14 < 9) {
