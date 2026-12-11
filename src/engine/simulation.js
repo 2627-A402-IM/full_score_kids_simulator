@@ -1,6 +1,8 @@
 import eraData from '../data/eraData.json'
 import dilemmas from '../data/dilemmas.json'
 import originData from '../data/originData.json'
+import { ASSET_STRATEGIES, getJobById } from '../data/careerData'
+import { HISTORICAL_EVENTS } from '../data/historicalEvents'
 import { shocks, t } from '../i18n/translations'
 
 export const statKeys = ['finances', 'career', 'health', 'mental', 'bond']
@@ -15,6 +17,10 @@ const focusEffects = {
   rest: [-0.5, -0.5, 2, 2, 0.5]
 }
 const clamp = value => Math.max(0, Math.min(100, value))
+const round1 = value => Math.round(value * 10) / 10
+
+const STARTING_CASH = { grassroots: 1, working: 4, middle: 12, affluent: 35 }
+const CRASH_YEARS = [1997, 2008, 2021]
 
 export function metricsAt(region, year) {
   const index = Math.max(0, eraData.years.findLastIndex(y => y <= year))
@@ -74,9 +80,12 @@ export function newRun(region, birth, customOrigin = null, random = Math.random)
   const origin = customOrigin || rollOrigin(region, birth, random)
   const { initDelta } = originEffects(region, birth, origin)
   const stats = applyDelta([50, 45, 70, 65, 60], initDelta)
+  const cash = STARTING_CASH[origin.economy] ?? 4
   return {
     region, ownBirth, birth, age: 0, stats, origin, originRevealed: false,
-    traits: [], scheduledEvents: [], choicesHistory: [],
+    education: 'secondary', job: null, emigrated: false,
+    cash, investments: 0, propertyValue: 0, assetStrategy: 'deposit',
+    traits: [], scheduledEvents: [], choicesHistory: [], triggeredEvents: [],
     focus: { grind: 0, study: 1, save: 0, family: 1, rest: 1 },
     log: [{ year: birth, text: t.bornLog }], owned: false, careYears: 0, lowestMental: stats[3], burnoutYear: birth,
     pending: null, milestone: false, finished: false
@@ -104,7 +113,50 @@ export function traitModifiers(run) {
     if (tr.securityBonus) securityBonus += tr.securityBonus
     if (tr.homeBonus) homeBonus += tr.homeBonus
   }
+  const job = getJobById(run?.job)
+  if (job) {
+    securityBonus += job.security || 0
+    for (let i = 0; i < 5; i++) annualDelta[i] += job.annualDelta[i] || 0
+  }
   return { annualDelta, rentMult: Math.max(0.25, Math.min(1.5, rentMult)), uniBonus, securityBonus, homeBonus }
+}
+
+export function netWorth(run) {
+  return round1((run?.cash || 0) + (run?.investments || 0) + (run?.propertyValue || 0))
+}
+
+export function moveLiquidToInvest(run, amount) {
+  const amt = Math.min(amount, run.cash || 0)
+  if (amt <= 0) return run
+  return { ...run, cash: round1((run.cash || 0) - amt), investments: round1((run.investments || 0) + amt) }
+}
+
+export function withdrawToLiquid(run, amount) {
+  const amt = Math.min(amount, run.investments || 0)
+  if (amt <= 0) return run
+  return { ...run, investments: round1((run.investments || 0) - amt), cash: round1((run.cash || 0) + amt) }
+}
+
+export function setAssetStrategy(run, strategyId) {
+  return { ...run, assetStrategy: strategyId }
+}
+
+export function spendCashToUpskill(run) {
+  if ((run.cash || 0) < 4) return run
+  const stats = applyDelta(run.stats, [0, 5, 0, -1, 0])
+  const log = [{ year: run.birth + run.age, text: t.upskillSpent }, ...run.log]
+  return recordLow({ ...run, cash: round1((run.cash || 0) - 4), stats, log })
+}
+
+export function selectJob(run, jobId) {
+  const job = getJobById(jobId)
+  if (!job) return run
+  const log = [{ year: run.birth + run.age, text: { 'zh-HK': `你選擇了職業方向：${job.label['zh-HK']}。`, en: `You entered a new career: ${job.label.en}.` } }, ...run.log]
+  const choicesHistory = [
+    ...(run.choicesHistory || []),
+    { year: run.birth + run.age, age: run.age, label: job.label, traitLabel: { 'zh-HK': '職業選擇', en: 'Career path' } },
+  ]
+  return { ...run, job: job.id, log, choicesHistory, pending: null }
 }
 
 function applyDelta(stats, delta) {
@@ -129,17 +181,21 @@ export function advance(run, random = Math.random) {
   let stats = [...run.stats]
   let traits = (run.traits || []).filter(tr => !tr.expiresAge || age < tr.expiresAge)
   let scheduledEvents = [...(run.scheduledEvents || [])]
+  let triggeredEvents = [...(run.triggeredEvents || [])]
+  let cash = run.cash ?? 4
+  let investments = run.investments ?? 0
+  let propertyValue = run.propertyValue ?? 0
+  let education = run.education || 'secondary'
+  let jobId = run.job || null
 
   for (const key of focusKeys) {
     stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key] * scale))
   }
-  // Family background (出身) exerts a persistent, subtle structural nudge each year.
   if (run.origin) {
     const { annualDelta } = originEffects(run.region, run.birth, run.origin)
     stats = applyDelta(stats, annualDelta.map(v => v * (isChild ? 0.65 : 1)))
   }
-  // Active traits from past choices shape annual growth, rent burden, and job security.
-  const mods = traitModifiers({ ...run, age, traits })
+  const mods = traitModifiers({ ...run, age, traits, job: jobId })
   stats = applyDelta(stats, mods.annualDelta)
 
   let log = [...run.log]
@@ -148,10 +204,36 @@ export function advance(run, random = Math.random) {
     log.unshift({ year, text: t.comingOfAge })
   }
 
-  // Adult living costs, rent, filial allowance, and job insecurity start at age 16.
+  // Adult living costs, salary into liquid assets, and investment returns
   if (!isChild) {
     const effectiveRent = metrics.rentWage.value * mods.rentMult
     stats = applyDelta(stats, [1.5 - effectiveRent / 20 - metrics.filial.value / 30, 0, age > 50 ? -1 : 0, -0.5, 0])
+
+    // Annual liquid cash income & expenses once working (age >= 18)
+    if (age >= 18) {
+      const job = getJobById(jobId)
+      const baseSal = job ? job.baseSalary + (education === 'university' ? job.uniSalaryBonus : 0) : 1.5
+      const eraScale = Math.max(0.45, metrics.wageIndex.value / 65)
+      const grossIncome = baseSal * eraScale * (0.75 + stats[1] / 140 + run.focus.grind * 0.14)
+      const livingDrain = grossIncome * Math.min(0.92, (effectiveRent + metrics.filial.value + 25) / 100)
+      const saveBoost = run.focus.save * 0.6
+      cash = Math.max(0, round1(cash + grossIncome - livingDrain + saveBoost))
+    }
+
+    // Investment & property growth + financial crash exposure
+    const strat = ASSET_STRATEGIES.find(s => s.id === (run.assetStrategy || 'deposit')) || ASSET_STRATEGIES[0]
+    if (investments > 0) {
+      if (CRASH_YEARS.includes(year) && strat.crashHit > 0) {
+        investments = round1(investments * (1 - strat.crashHit))
+        log.unshift({ year, text: t.investCrashHit, echo: true })
+      } else {
+        investments = round1(investments * (1 + strat.annualReturn))
+      }
+    }
+    if (run.owned && propertyValue > 0) {
+      const propGrowth = CRASH_YEARS.includes(year) ? -0.1 : 0.045
+      propertyValue = Math.max(10, round1(propertyValue * (1 + propGrowth)))
+    }
   }
 
   // Fire any delayed consequences from earlier choices.
@@ -160,12 +242,14 @@ export function advance(run, random = Math.random) {
     scheduledEvents = scheduledEvents.filter(ev => ev.triggerAge !== age)
     for (const ev of dueEvents) {
       stats = applyDelta(stats, ev.delta)
+      if (ev.cashDelta) cash = Math.max(0, round1(cash + ev.cashDelta))
       log.unshift({ year, text: ev.text, echo: true })
     }
   }
 
   if (!isChild && random() * 100 > Math.min(96, metrics.security.value + stats[1] / 5 + mods.securityBonus)) {
     stats = applyDelta(stats, [-3, -1, 0, -1, 0])
+    cash = Math.max(0, round1(cash - 1.5))
     log.unshift({ year, text: t.jobLoss })
   }
   if (age === 18) {
@@ -174,12 +258,13 @@ export function advance(run, random = Math.random) {
     stats = applyDelta(stats, admitted ? [-3, 5, 0, -2, 0] : [1, -1, 0, -2, 0])
     log.unshift({ year, text: admitted ? t.admitted : t.notAdmitted })
     if (admitted) {
+      education = 'university'
       traits = [
         ...traits,
         {
           id: 'university_grad',
           label: { 'zh-HK': '大學學歷紅利', en: 'University graduate' },
-          effectText: { 'zh-HK': '長期提升事業與工作保障', en: 'Long-term career & +8 job security' },
+          effectText: { 'zh-HK': '解鎖高薪專業職位，長期提升事業與工作保障', en: 'Unlocks professional jobs; +career & +8 job security' },
           annualDelta: [0.35, 0.45, 0, 0, 0],
           securityBonus: 8,
           expiresAge: 46,
@@ -192,10 +277,34 @@ export function advance(run, random = Math.random) {
     stats = applyDelta(stats, shock.delta)
     log.unshift({ year, text: shock.text })
   }
+
   const card = dilemmas.find(item => item.region === run.region && item.birth === run.birth && item.age === age)
-  const pending = card ? { type: 'dilemma', card } : [25, 40, 50, 60].includes(age) ? { type: 'remark' } : null
+  const histEvent = !card
+    ? HISTORICAL_EVENTS.find(
+        ev => ev.year === year && ev.regions.includes(run.region) && age >= ev.minAge && !triggeredEvents.includes(ev.id)
+      )
+    : null
+  const needJobChoice =
+    !card &&
+    !histEvent &&
+    !jobId &&
+    age >= (education === 'university' ? 23 : 19)
+
+  let pending = null
+  if (card) {
+    pending = { type: 'dilemma', card }
+  } else if (histEvent) {
+    triggeredEvents.push(histEvent.id)
+    pending = { type: 'historical', event: histEvent }
+  } else if (needJobChoice) {
+    pending = { type: 'jobChoice' }
+  } else if ([25, 40, 50, 60].includes(age)) {
+    pending = { type: 'remark' }
+  }
+
   return recordLow({
-    ...run, age, stats, traits, scheduledEvents, log, pending, milestone: [25, 35, 50].includes(age),
+    ...run, age, stats, education, job: jobId, cash, investments, propertyValue,
+    traits, scheduledEvents, triggeredEvents, log, pending, milestone: [25, 35, 50].includes(age),
     careYears: run.careYears + (run.focus.family > 0 ? 1 : 0),
     finished: age >= 65 && !pending && ![25, 35, 50].includes(age)
   })
@@ -204,10 +313,45 @@ export function advance(run, random = Math.random) {
 export function choose(run, option, random = Math.random) {
   let stats = applyDelta(run.stats, option.delta)
   let owned = run.owned
+  let cash = run.cash ?? 4
+  let investments = run.investments ?? 0
+  let propertyValue = run.propertyValue ?? 0
+  let assetStrategy = option.setStrategy || run.assetStrategy || 'deposit'
+  let job = run.job || null
+  let emigrated = run.emigrated || false
   let log = [{ year: run.birth + run.age, text: option.label }, ...run.log]
   let traits = [...(run.traits || [])]
   let scheduledEvents = [...(run.scheduledEvents || [])]
   let choicesHistory = [...(run.choicesHistory || [])]
+
+  if (option.cashDelta) {
+    cash = Math.max(0, round1(cash + option.cashDelta))
+  }
+  if (option.investDelta) {
+    investments = Math.max(0, round1(investments + option.investDelta))
+  }
+
+  // Civil servant risk when joining street protests (1989 / 2014 / 2019)
+  const currentJob = getJobById(job)
+  if (option.streetProtest && currentJob?.isCivilServant && option.civilServantFireChance) {
+    if (random() < option.civilServantFireChance) {
+      job = 'service_gig'
+      stats = applyDelta(stats, [-8, -10, 0, -8, 0])
+      log.unshift({ year: run.birth + run.age, text: t.civilServantFired, echo: true })
+    }
+  }
+
+  // Emigration risk (1996/97 or 2019): may fail to secure a matching job overseas
+  if (option.emigrateRisk) {
+    emigrated = true
+    if (random() < option.emigrateRisk) {
+      job = 'service_gig'
+      stats = applyDelta(stats, [-4, -8, 0, -4, 0])
+      log.unshift({ year: run.birth + run.age, text: t.emigrateNoJob, echo: true })
+    } else {
+      log.unshift({ year: run.birth + run.age, text: t.emigrateFoundJob, echo: true })
+    }
+  }
 
   // Attach persistent life-path trait & optional delayed follow-up consequence
   if (option.trait) {
@@ -228,6 +372,7 @@ export function choose(run, option, random = Math.random) {
         triggerAge: run.age + option.trait.followup.afterYears,
         text: option.trait.followup.text,
         delta: option.trait.followup.delta,
+        cashDelta: option.trait.followup.cashDelta || 0,
       })
     }
     choicesHistory.push({
@@ -241,12 +386,16 @@ export function choose(run, option, random = Math.random) {
   if (option.homeChance && !owned) {
     const metrics = metricsAt(run.region, run.birth + run.age)
     const { homeBonus: originHomeBonus } = originEffects(run.region, run.birth, run.origin)
-    const { homeBonus: traitHomeBonus } = traitModifiers({ ...run, traits })
+    const { homeBonus: traitHomeBonus } = traitModifiers({ ...run, traits, job })
+    const cashBonus = cash >= 25 ? 0.14 : cash >= 12 ? 0.06 : -0.05
     const baseChance = option.homeChance * Math.min(1.3, (stats[0] + stats[1]) / 100) * (10 / metrics.priceIncome.value)
-    const chance = Math.max(0.05, Math.min(0.95, baseChance + originHomeBonus + traitHomeBonus))
+    const chance = Math.max(0.05, Math.min(0.95, baseChance + originHomeBonus + traitHomeBonus + cashBonus))
     owned = random() < chance
     log.unshift({ year: run.birth + run.age, text: owned ? t.homeSuccess : t.homeFail })
     if (owned) {
+      const deposit = Math.min(cash, Math.max(8, round1(metrics.priceIndex.value * 0.25)))
+      cash = Math.max(0, round1(cash - deposit))
+      propertyValue = Math.max(40, round1(metrics.priceIndex.value * 1.1))
       traits = [
         ...traits.filter(item => item.id !== 'owned_home'),
         {
@@ -259,5 +408,10 @@ export function choose(run, option, random = Math.random) {
       ]
     }
   }
-  return recordLow({ ...run, stats, owned, traits, scheduledEvents, choicesHistory, log, careYears: run.careYears + (option.care && !run.focus.family ? 1 : 0), pending: null })
+  return recordLow({
+    ...run, stats, owned, cash, investments, propertyValue, assetStrategy, job, emigrated,
+    traits, scheduledEvents, choicesHistory, log,
+    careYears: run.careYears + (option.care && !run.focus.family ? 1 : 0),
+    pending: null
+  })
 }

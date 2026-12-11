@@ -124,7 +124,32 @@ export const t = {
   ongoing: { 'zh-HK': '長期', en: 'Ongoing' },
   yearsLeft: { 'zh-HK': '年', en: 'yrs' },
   bornLog: { 'zh-HK': '你在這一年出生，人生從這個家庭開始。', en: 'You were born in this year; your story begins in this household.' },
-  comingOfAge: { 'zh-HK': '十六歲：開始步入成人世界，學業、生計與家庭責任逐漸擺在眼前。', en: 'Age 16: Stepping toward adulthood—exams, living costs, and family duties begin to weigh in.' }
+  comingOfAge: { 'zh-HK': '十六歲：開始步入成人世界，學業、生計與家庭責任逐漸擺在眼前。', en: 'Age 16: Stepping toward adulthood—exams, living costs, and family duties begin to weigh in.' },
+  assetsPanel: { 'zh-HK': '資產與理財規劃', en: 'Assets & financial plan' },
+  liquidAssets: { 'zh-HK': '流動資產', en: 'Liquid cash' },
+  investAssets: { 'zh-HK': '投資資產', en: 'Investments' },
+  propertyAssets: { 'zh-HK': '物業資產', en: 'Property' },
+  netWorthLabel: { 'zh-HK': '六十五歲淨資產', en: 'Net worth at 65' },
+  educationLabel: { 'zh-HK': '最高學歷', en: 'Education' },
+  eduUni: { 'zh-HK': '大學學位', en: 'University degree' },
+  eduSec: { 'zh-HK': '中學／職訓', en: 'Secondary / vocational' },
+  jobLabel: { 'zh-HK': '現時職業', en: 'Occupation' },
+  jobStudent: { 'zh-HK': '在學階段', en: 'Student' },
+  jobUnassigned: { 'zh-HK': '待入職', en: 'Seeking work' },
+  invest5: { 'zh-HK': '撥 5 萬投資', en: 'Invest 5' },
+  withdraw5: { 'zh-HK': '套現 5 萬', en: 'Cash out 5' },
+  upskillBtn: { 'zh-HK': '4 萬進修 (+事業)', en: 'Upskill (4)' },
+  assetsChildHint: { 'zh-HK': '年滿十六歲後，可自行規劃流動資產、投資配置或進修增值。', en: 'From age 16, you can allocate liquid cash into deposits, investments, or upskilling.' },
+  jobChoiceEyebrow: { 'zh-HK': '職業方向', en: 'CAREER CHOICE' },
+  jobChoiceTitle: { 'zh-HK': '選擇你的職業起點', en: 'Choose your career path' },
+  jobChoiceIntro: { 'zh-HK': '你的學歷與家庭背景決定了眼前開啟的大門。不同職業在收入、保障與時代風浪下的風險各異。', en: 'Your education and family background shape which doors open. Each career carries distinct pay, security, and exposure to historical shocks.' },
+  jobLocked: { 'zh-HK': '未符合學歷或背景門檻', en: 'Locked by education or background' },
+  historicalEyebrow: { 'zh-HK': '時代現場', en: 'HISTORICAL MOMENT' },
+  civilServantFired: { 'zh-HK': '由於你身為公務員卻公開參與街頭行動，遭紀律處分並失去公職，被迫轉做基層零工。', en: 'As a civil servant joining street protests, you faced disciplinary dismissal and lost your public-sector post.' },
+  emigrateNoJob: { 'zh-HK': '抵達海外後，原有學歷與資歷未獲承認，你暫時未能找到對口工作，只能先做基層工種謀生。', en: 'Overseas, your credentials were not recognized—unable to find a matching job, you fell back to entry-level work.' },
+  emigrateFoundJob: { 'zh-HK': '雖然花掉大筆流動資產，你在海外幾經波折後總算找到穩定工作。', en: 'Despite draining your liquid savings, you managed to secure steady work abroad.' },
+  investCrashHit: { 'zh-HK': '金融風暴重創市場，你的高風險投資資產大幅縮水。', en: 'A market crash hit your risky investments hard, shrinking your portfolio.' },
+  upskillSpent: { 'zh-HK': '你動用 4 萬流動資產報讀專業進修課程，提升了事業競爭力。', en: 'You spent 40k in liquid cash on professional training, boosting your career prospects.' }
 }
 
 export const shocks = [

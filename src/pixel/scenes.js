@@ -658,6 +658,85 @@ export function drawEventScene(ctx, eventType, context, frame) {
     return
   }
 
+  if (eventType === 'street') {
+    const p = PALETTES.overcast
+    drawSky(ctx, W, 44, p, frame, false)
+    drawSkyline(ctx, W, 44, region, year, p, frame)
+    rect(ctx, 0, 44, W, 12, '#6f746d')
+    // Crowd silhouettes & umbrellas / placards
+    const sway = Math.floor(frame / 4) % 2
+    drawPerson(ctx, 26, 49, { age: 26, year, activity: 'rest', mood: 'tired', frame, facing: 1 })
+    drawPerson(ctx, 56, 49, { age, year, activity: 'rest', mood: 'strained', frame: frame + 2, facing: 1 })
+    drawPerson(ctx, 92, 49, { age: 30, year, activity: 'rest', mood: 'tired', frame: frame + 4, facing: -1 })
+    // Yellow/sage umbrella in 2014/2019 or placard in 1989
+    if (year >= 2014) {
+      rect(ctx, 48, 22 + sway, 16, 4, '#e6c35c')
+      rect(ctx, 51, 20 + sway, 10, 2, '#e6c35c')
+      vline(ctx, 56, 26 + sway, 10, p.ink)
+    } else {
+      rect(ctx, 44, 16 + sway, 24, 9, '#f6f4ee')
+      hline(ctx, 47, 19 + sway, 18, '#b65c4e')
+      hline(ctx, 49, 22 + sway, 14, '#293431')
+      vline(ctx, 56, 25 + sway, 12, '#6b5344')
+    }
+    drawRain(ctx, W, H, frame)
+    return
+  }
+
+  if (eventType === 'emigrate') {
+    const p = PALETTES.dusk
+    drawSky(ctx, W, 44, p, frame, false)
+    drawSkyline(ctx, W, 44, region, year, p, frame)
+    rect(ctx, 0, 44, W, 12, p.ground)
+    // Airplane gliding across dusk sky
+    const pxPlane = ((frame * 2) % (W + 30)) - 18
+    hline(ctx, pxPlane, 12, 12, '#fffefa')
+    rect(ctx, pxPlane + 4, 10, 3, 5, '#d8dfd9')
+    px(ctx, pxPlane, 11, '#b65c4e')
+    // Protagonist with suitcases
+    drawPerson(ctx, 56, 49, { age, year, activity: 'rest', mood: 'tired', frame, facing: 1 })
+    rect(ctx, 68, 39, 9, 10, '#7b5a44')
+    hline(ctx, 70, 37, 5, '#3b2b22')
+    rect(ctx, 79, 42, 7, 7, '#354d3f')
+    return
+  }
+
+  if (eventType === 'market') {
+    rect(ctx, 0, 0, W, H, '#1e2a27')
+    // Grid lines
+    for (let gy = 10; gy < 46; gy += 9) hline(ctx, 8, gy, 112, '#2d3f3a')
+    // Crashing red stock chart line
+    const pts = [[10, 14], [26, 18], [42, 15], [58, 25], [74, 34], [90, 30], [106, 42], [116, 44]]
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i]
+      const [x2, y2] = pts[i + 1]
+      const steps = 12
+      for (let s = 0; s <= steps; s++) {
+        const cx = Math.round(x1 + ((x2 - x1) * s) / steps)
+        const cy = Math.round(y1 + ((y2 - y1) * s) / steps)
+        rect(ctx, cx, cy, 2, 2, i >= 2 ? '#cf6b58' : '#78917c')
+      }
+    }
+    if (frame % 8 < 4) rect(ctx, 114, 42, 4, 4, '#f2d06b')
+    drawPerson(ctx, 32, 51, { age, year, activity: 'grind', mood: 'strained', frame, facing: 1 })
+    return
+  }
+
+  if (eventType === 'doomsday') {
+    const p = PALETTES.dusk
+    drawSky(ctx, W, 44, p, frame, false)
+    drawSkyline(ctx, W, 44, region, year, p, frame)
+    rect(ctx, 0, 44, W, 12, p.ground)
+    // Dramatic comet streaking across sky
+    const cx = 110 - ((frame * 2) % 90)
+    const cy = 6 + Math.floor(((frame * 2) % 90) * 0.25)
+    rect(ctx, cx, cy, 4, 4, '#fff4dc')
+    rect(ctx, cx + 4, cy - 1, 5, 2, '#e69b6c')
+    rect(ctx, cx + 9, cy - 2, 6, 1, '#b65c4e')
+    drawPerson(ctx, 64, 49, { age, year, activity: 'rest', mood: 'bright', frame, facing: 1 })
+    return
+  }
+
   // Default: 'work' (late-night office / commute / factory gate)
   const p = year >= 2005 ? PALETTES.night : PALETTES.dusk
   drawSky(ctx, W, 44, p, frame, p === PALETTES.night)

@@ -2,10 +2,15 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Pause, Play, RotateCcw, Minus, Plus, Copy } from 'lucide-react'
 import eraData from './data/eraData.json'
 import { t, remarks } from './i18n/translations'
-import { activeTraits, advance, choose, focusKeys, metricsAt, newRun, resolveOrigin, statKeys } from './engine/simulation'
+import {
+  activeTraits, advance, choose, focusKeys, metricsAt, moveLiquidToInvest, netWorth,
+  newRun, resolveOrigin, selectJob, setAssetStrategy, spendCashToUpskill, statKeys, withdrawToLiquid
+} from './engine/simulation'
+import { getAvailableJobs } from './data/careerData'
 import { PixelCanvas } from './components/PixelCanvas'
 import { LifeStage } from './components/LifeStage'
 import { OriginPanel, OriginRevealModal } from './components/OriginCard'
+import { AssetsPanel } from './components/AssetsPanel'
 import { classifyDilemma, drawEventScene, drawOnboardingScene, drawReportScene } from './pixel/scenes'
 
 const STORAGE = 'between-generations-run-v1'
@@ -108,7 +113,11 @@ function App() {
         <span className="hint">{label('portraitTitle')} · {run.birth + 65}</span>
       </div>
       {originLine && <p className="report-origin-line">{originLine}</p>}
-      <div className="report-grid"><div><span>01</span><strong>{label(run.owned ? 'owned' : 'notOwned')}</strong></div><div><span>02</span><strong>{run.burnoutYear}</strong><p>{label('burnout')}</p></div><div><span>03</span><strong>{run.careYears}</strong><p>{label('caregiving')}</p></div></div>
+      <div className="report-grid">
+        <div><span>01</span><strong>{label(run.owned ? 'owned' : 'notOwned')}</strong><p>{label('netWorthLabel')}: {netWorth(run)} {run.region === 'hk' ? (lang === 'zh-HK' ? '萬 HKD' : '×10k HKD') : (lang === 'zh-HK' ? '萬 RMB' : '×10k RMB')}</p></div>
+        <div><span>02</span><strong>{run.burnoutYear}</strong><p>{label('burnout')}</p></div>
+        <div><span>03</span><strong>{run.careYears}</strong><p>{label('caregiving')}</p></div>
+      </div>
       {run.choicesHistory?.length > 0 && (
         <section className="report-turning-points">
           <p className="eyebrow">{label('turningPoints')}</p>
@@ -149,6 +158,16 @@ function App() {
         <section className="panel stats"><div className="section-title"><h2>{label('focus')}</h2><span>01</span></div><p className="hint">{label('focusHelp')}</p><div className="focus-list">{focusKeys.map(key => <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{run.focus[key]}</strong><button aria-label={`${label(key)} +`} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>)}</div></section>
         <section className="panel timeline"><div className="section-title"><h2>{label('timeline')}</h2><span>02</span></div>{run.log.length ? run.log.map((entry, index) => <div className={`log-entry ${entry.echo ? 'is-echo' : ''}`} key={index}><time>{entry.year}</time><p>{entry.echo && <span className="echo-pill">{label('echoTag')}</span>}{text(entry.text)}</p></div>) : <p className="hint">{label('timelineEmpty')}</p>}</section>
       </div><aside>
+        <AssetsPanel
+          run={run}
+          lang={lang}
+          label={label}
+          text={text}
+          onInvest={amt => setRun(current => moveLiquidToInvest(current, amt))}
+          onWithdraw={amt => setRun(current => withdrawToLiquid(current, amt))}
+          onStrategy={id => setRun(current => setAssetStrategy(current, id))}
+          onUpskill={() => setRun(current => spendCashToUpskill(current))}
+        />
         <OriginPanel run={run} label={label} text={text} />
         <section className="panel stat-panel"><div className="section-title"><h2>{lang === 'zh-HK' ? '生活狀態' : 'Life indicators'}</h2><span>03</span></div>{statKeys.map((key, index) => <div className="stat" key={key}><div><span>{label(key)}</span><b>{Math.round(run.stats[index])}</b></div><div className="bar"><i style={{ width: `${run.stats[index]}%` }}/></div></div>)}<p className="hint">{label('bandwidth')}</p></section>
         <section className="panel data-panel"><div className="section-title"><h2>{label('context')}</h2><span>04</span></div><p className="hint">{text(eraData.note)}</p><div className="metrics">{Object.entries(currentMetrics).filter(([key]) => !['wageIndex', 'priceIndex'].includes(key)).map(([key, metric]) => <div key={key} title={`${metric.source} · ${metric.confidence}`}><span>{label(key)}</span><strong>{metric.value}{metric.unit}</strong></div>)}</div><p className="hint">{label('estimate')} · {label('source')}: {run.region === 'hk' ? <><a href="https://www.censtatd.gov.hk/en/" target="_blank" rel="noreferrer">C&amp;SD</a> / <a href="https://www.rvd.gov.hk/en/publications/" target="_blank" rel="noreferrer">RVD</a> / <a href="https://www.hkma.gov.hk/" target="_blank" rel="noreferrer">HKMA</a></> : <><a href="https://www.stats.gov.cn/english/" target="_blank" rel="noreferrer">NBS</a> / <a href="https://www.pbc.gov.cn/en/" target="_blank" rel="noreferrer">PBOC</a> / <a href="https://en.moe.gov.cn/" target="_blank" rel="noreferrer">MOE</a></>}</p><p className="hint">{label('officialReference')}: <a href={eraData[run.region].officialReference.source} target="_blank" rel="noreferrer">{text(eraData[run.region].officialReference.label)} · {eraData[run.region].officialReference.value.toLocaleString(lang)}</a></p><Sparkline region={run.region} label={label}/></section>
@@ -175,6 +194,57 @@ function App() {
               <span>
                 <strong>{text(option.label)}</strong>
                 {option.trait?.effectText && <small>{text(option.trait.effectText)}</small>}
+              </span>
+              <ArrowRight size={16}/>
+            </button>
+          ))}</div>
+        </> : run.pending?.type === 'historical' ? <>
+          <p className="eyebrow">{label('historicalEyebrow')} / {run.pending.event.year}</p>
+          <div className="modal-art">
+            <PixelCanvas
+              width={128}
+              height={56}
+              drawKey={`hist-${run.pending.event.id}-${run.region}`}
+              fps={8}
+              ariaLabel={text(run.pending.event.title)}
+              draw={(ctx, frame) => drawEventScene(ctx, run.pending.event.scene || 'work', { region: run.region, year: run.birth + run.age, age: run.age, birth: run.birth }, frame)}
+            />
+          </div>
+          <h2 id="modal-title">{text(run.pending.event.title)}</h2>
+          <p>{text(run.pending.event.text)}</p>
+          <div className="modal-options">{run.pending.event.options.map((option, i) => (
+            <button key={i} className="option-btn" onClick={() => setRun(current => choose(current, option))}>
+              <span>
+                <strong>{text(option.label)}</strong>
+                {option.trait?.effectText && <small>{text(option.trait.effectText)}</small>}
+              </span>
+              <ArrowRight size={16}/>
+            </button>
+          ))}</div>
+        </> : run.pending?.type === 'jobChoice' ? <>
+          <p className="eyebrow">{label('jobChoiceEyebrow')} / {run.birth + run.age}</p>
+          <div className="modal-art">
+            <PixelCanvas
+              width={128}
+              height={56}
+              drawKey={`job-${run.region}-${run.birth}-${run.age}`}
+              fps={8}
+              ariaLabel={label('jobChoiceTitle')}
+              draw={(ctx, frame) => drawEventScene(ctx, 'work', { region: run.region, year: run.birth + run.age, age: run.age, birth: run.birth }, frame)}
+            />
+          </div>
+          <h2 id="modal-title">{label('jobChoiceTitle')}</h2>
+          <p>{label('jobChoiceIntro')}</p>
+          <div className="modal-options">{getAvailableJobs(run).map(job => (
+            <button
+              key={job.id}
+              className={`option-btn ${!job.unlocked ? 'is-locked' : ''}`}
+              disabled={!job.unlocked}
+              onClick={() => setRun(current => selectJob(current, job.id))}
+            >
+              <span>
+                <strong>{text(job.label)}</strong>
+                <small>{job.unlocked ? text(job.desc) : `${label('jobLocked')} · ${text(job.reqText)}`}</small>
               </span>
               <ArrowRight size={16}/>
             </button>
