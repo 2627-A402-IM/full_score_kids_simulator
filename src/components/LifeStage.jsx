@@ -84,6 +84,9 @@ export function LifeStage({ run, lang, label, text }) {
             {label(run.owned ? 'housingOwned' : 'housingRent')}
           </span>
           {shock && <span className="badge badge-shock">{label('eraShock')}</span>}
+          {run.inJailUntilAge > 0 && run.age < run.inJailUntilAge && (
+            <span className="badge badge-shock">{label('jailedBadge')}</span>
+          )}
         </div>
       </div>
 

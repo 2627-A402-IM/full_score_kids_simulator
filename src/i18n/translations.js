@@ -149,7 +149,13 @@ export const t = {
   emigrateNoJob: { 'zh-HK': '抵達海外後，原有學歷與資歷未獲承認，你暫時未能找到對口工作，只能先做基層工種謀生。', en: 'Overseas, your credentials were not recognized—unable to find a matching job, you fell back to entry-level work.' },
   emigrateFoundJob: { 'zh-HK': '雖然花掉大筆流動資產，你在海外幾經波折後總算找到穩定工作。', en: 'Despite draining your liquid savings, you managed to secure steady work abroad.' },
   investCrashHit: { 'zh-HK': '金融風暴重創市場，你的高風險投資資產大幅縮水。', en: 'A market crash hit your risky investments hard, shrinking your portfolio.' },
-  upskillSpent: { 'zh-HK': '你動用 4 萬流動資產報讀專業進修課程，提升了事業競爭力。', en: 'You spent 40k in liquid cash on professional training, boosting your career prospects.' }
+  upskillSpent: { 'zh-HK': '你動用 4 萬流動資產報讀專業進修課程，提升了事業競爭力。', en: 'You spent 40k in liquid cash on professional training, boosting your career prospects.' },
+  metLoveLog: { 'zh-HK': '在並肩前行的街頭人海中，你遇見了一生的摯愛，彼此成為漫長歲月裏最堅實的依靠。', en: 'In the crowd on the streets, you met the love of your life—becoming each other’s anchor for the years ahead.' },
+  metBestFriendLog: { 'zh-HK': '在街頭互相照應的經歷，讓你結交了一位可以交託一生的摯友。', en: 'Looking out for one another on the streets forged a lifelong best friend.' },
+  politicalLeaderRise: { 'zh-HK': '因為你在歷次關鍵時刻均走上街頭，你成為了備受矚目的政治領袖——在新冠疫情前迎來短暫的高薪與聲望。', en: 'Having marched every single time, you rose as a prominent political leader—earning a short-term salary boost and influence before the COVID-19 pandemic.' },
+  nslJailed: { 'zh-HK': '二〇二〇年《國安法》實施後，你因過往的政治領袖身份被檢控入獄服刑三年，失去公職與收入，並耗去大筆訟費。', en: 'After the 2020 National Security Law took effect, your past role as a political leader led to a 3-year prison sentence, legal bills, and loss of income.' },
+  nslNarrowEscape: { 'zh-HK': '二〇二〇年《國安法》實施後，你被迫退出政壇、失去政治崗位與高薪，勉強避過牢獄之災。', en: 'After the 2020 National Security Law took effect, you were forced out of politics and lost your salary, narrowly avoiding prison.' },
+  jailedBadge: { 'zh-HK': '服刑中', en: 'Incarcerated' }
 }
 
 export const shocks = [

@@ -6,6 +6,7 @@ export const HISTORICAL_EVENTS = [
     year: 1989,
     regions: ['hk', 'cn_urban'],
     minAge: 16,
+    isStreetEvent: true,
     scene: 'street',
     title: { 'zh-HK': '一九八九年春夏', en: 'Spring 1989' },
     text: {
@@ -16,12 +17,13 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '上街表態', en: 'Take to the streets' },
         delta: [-2, -2, -2, 4, -2],
+        isStreetEvent: true,
         streetProtest: true,
         civilServantFireChance: 0.55,
         trait: {
           id: 'hist_1989_street',
           label: { 'zh-HK': '八九年走上街頭', en: 'Marched in 1989' },
-          effectText: { 'zh-HK': '問心無愧但風險極高；若為公務員可能失去公職', en: 'Clear conscience, high risk—civil servants risk losing their post' },
+          effectText: { 'zh-HK': '可能遇見摯愛或摯友；若每次均上街日後或成政治領袖（公務員有失業風險）', en: 'May meet love or a best friend; marching every time can lead to political leadership (risks civil-service job)' },
           annualDelta: [0, -0.1, 0, 0.25, -0.1],
           duration: 6,
         },
@@ -29,6 +31,7 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '不上街，保持低調', en: 'Stay indoors & keep low profile' },
         delta: [1, 1, 0, -4, 1],
+        isStreetEvent: true,
         trait: {
           id: 'hist_1989_quiet',
           label: { 'zh-HK': '八九年選擇低調', en: 'Kept quiet in 1989' },
@@ -209,6 +212,7 @@ export const HISTORICAL_EVENTS = [
     year: 2014,
     regions: ['hk'],
     minAge: 14,
+    isStreetEvent: true,
     scene: 'street',
     title: { 'zh-HK': '二〇一四年雨傘運動', en: '2014 Umbrella Movement' },
     text: {
@@ -219,12 +223,13 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '上街參與', en: 'Go to the streets' },
         delta: [-1, -2, -2, 3, -4],
+        isStreetEvent: true,
         streetProtest: true,
         civilServantFireChance: 0.45,
         trait: {
           id: 'hist_2014_street',
           label: { 'zh-HK': '二〇一四走上街頭', en: 'Joined the 2014 streets' },
-          effectText: { 'zh-HK': '堅持信念但代價不小；若為公務員有機會面臨紀律處分或失業', en: 'Stood by convictions; civil servants risk losing their post' },
+          effectText: { 'zh-HK': '可能遇見摯愛或摯友；若每次均上街有機會成為政治領袖（公務員有失業風險）', en: 'May meet love or a best friend; marching every time can lead to political leadership (civil-servant risk)' },
           annualDelta: [0, -0.1, 0, 0.2, -0.2],
           duration: 5,
         },
@@ -232,6 +237,7 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '不上街，專注學業與工作', en: 'Stay away & focus on daily life' },
         delta: [2, 2, 0, -2, 2],
+        isStreetEvent: true,
         trait: {
           id: 'hist_2014_stay',
           label: { 'zh-HK': '二〇一四專注日常', en: 'Focused on daily life in 2014' },
@@ -247,6 +253,7 @@ export const HISTORICAL_EVENTS = [
     year: 2019,
     regions: ['hk'],
     minAge: 16,
+    isStreetEvent: true,
     scene: 'street',
     title: { 'zh-HK': '二〇一九年社會事件', en: '2019 Social Unrest' },
     text: {
@@ -257,12 +264,13 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '上街發聲', en: 'Join the protests' },
         delta: [-2, -3, -3, 2, -5],
+        isStreetEvent: true,
         streetProtest: true,
         civilServantFireChance: 0.7,
         trait: {
           id: 'hist_2019_street',
           label: { 'zh-HK': '二〇一九上街發聲', en: 'Spoke out in 2019' },
-          effectText: { 'zh-HK': '若為公務員極大機會失去公職，且家庭分歧加深', en: 'Civil servants face high risk of dismissal; deeper family rift' },
+          effectText: { 'zh-HK': '可能遇見摯愛或摯友；若歷次均上街將成政治領袖（疫前高薪，但國安法後可能入獄）', en: 'May meet love/best friend; marching every time makes you a political leader (short-term pay boost, NSL jail risk)' },
           annualDelta: [-0.2, -0.2, 0, 0.1, -0.3],
           duration: 6,
         },
@@ -270,6 +278,7 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '不上街，低調觀望', en: 'Stay out & keep a low profile' },
         delta: [1, 1, 0, -4, 1],
+        isStreetEvent: true,
         trait: {
           id: 'hist_2019_low',
           label: { 'zh-HK': '二〇一九低調守穩', en: 'Kept low profile in 2019' },
@@ -281,6 +290,7 @@ export const HISTORICAL_EVENTS = [
       {
         label: { 'zh-HK': '動用流動資產規劃離港移民', en: 'Use liquid assets to prepare emigration' },
         delta: [-8, -5, 0, 3, -4],
+        isStreetEvent: true,
         cashDelta: -22,
         emigrateRisk: 0.5,
         trait: {

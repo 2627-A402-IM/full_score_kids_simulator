@@ -84,6 +84,8 @@ export function newRun(region, birth, customOrigin = null, random = Math.random)
   return {
     region, ownBirth, birth, age: 0, stats, origin, originRevealed: false,
     education: 'secondary', job: null, emigrated: false,
+    streetCount: 0, streetOpportunities: 0, isPoliticalLeader: false, inJailUntilAge: 0,
+    metLove: false, metBestFriend: false,
     cash, investments: 0, propertyValue: 0, assetStrategy: 'deposit',
     traits: [], scheduledEvents: [], choicesHistory: [], triggeredEvents: [],
     focus: { grind: 0, study: 1, save: 0, family: 1, rest: 1 },
@@ -187,6 +189,9 @@ export function advance(run, random = Math.random) {
   let propertyValue = run.propertyValue ?? 0
   let education = run.education || 'secondary'
   let jobId = run.job || null
+  let isPoliticalLeader = run.isPoliticalLeader || false
+  let inJailUntilAge = run.inJailUntilAge || 0
+  const inJail = inJailUntilAge > 0 && age < inJailUntilAge
 
   for (const key of focusKeys) {
     stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key] * scale))
@@ -209,10 +214,13 @@ export function advance(run, random = Math.random) {
     const effectiveRent = metrics.rentWage.value * mods.rentMult
     stats = applyDelta(stats, [1.5 - effectiveRent / 20 - metrics.filial.value / 30, 0, age > 50 ? -1 : 0, -0.5, 0])
 
-    // Annual liquid cash income & expenses once working (age >= 18)
-    if (age >= 18) {
+    if (inJail) {
+      stats = applyDelta(stats, [0, 0, -0.5, -0.8, 0])
+    } else if (age >= 18) {
+      // Annual liquid cash income & expenses once working (age >= 18)
       const job = getJobById(jobId)
-      const baseSal = job ? job.baseSalary + (education === 'university' ? job.uniSalaryBonus : 0) : 1.5
+      const leaderBonus = isPoliticalLeader ? 2.8 : 0
+      const baseSal = (job ? job.baseSalary + (education === 'university' ? job.uniSalaryBonus : 0) : 1.5) + leaderBonus
       const eraScale = Math.max(0.45, metrics.wageIndex.value / 65)
       const grossIncome = baseSal * eraScale * (0.75 + stats[1] / 140 + run.focus.grind * 0.14)
       const livingDrain = grossIncome * Math.min(0.92, (effectiveRent + metrics.filial.value + 25) / 100)
@@ -233,6 +241,32 @@ export function advance(run, random = Math.random) {
     if (run.owned && propertyValue > 0) {
       const propGrowth = CRASH_YEARS.includes(year) ? -0.1 : 0.045
       propertyValue = Math.max(10, round1(propertyValue * (1 + propGrowth)))
+    }
+  }
+
+  // 2020 National Security Law consequence for players who rose as political leaders
+  if (run.region === 'hk' && year === 2020 && isPoliticalLeader) {
+    isPoliticalLeader = false
+    traits = traits.filter(tr => tr.id !== 'political_leader')
+    if (random() < 0.65) {
+      inJailUntilAge = age + 3
+      cash = Math.max(0, round1(cash - 10))
+      jobId = 'service_gig'
+      stats = applyDelta(stats, [-6, -12, -8, -10, -4])
+      traits = [
+        ...traits,
+        {
+          id: 'jailed_nsl',
+          label: { 'zh-HK': '國安法下入獄服刑', en: 'Imprisoned under NSL' },
+          effectText: { 'zh-HK': '服刑期間失去收入，出獄後須重新適應社會', en: 'No income during 3-year sentence; must rebuild afterward' },
+          annualDelta: [-0.4, -0.4, -0.4, -0.5, 0],
+          expiresAge: age + 3,
+        },
+      ]
+      log.unshift({ year, text: t.nslJailed, echo: true })
+    } else {
+      stats = applyDelta(stats, [-3, -4, 0, -5, 0])
+      log.unshift({ year, text: t.nslNarrowEscape, echo: true })
     }
   }
 
@@ -303,7 +337,8 @@ export function advance(run, random = Math.random) {
   }
 
   return recordLow({
-    ...run, age, stats, education, job: jobId, cash, investments, propertyValue,
+    ...run, age, stats, education, job: jobId, isPoliticalLeader, inJailUntilAge,
+    cash, investments, propertyValue,
     traits, scheduledEvents, triggeredEvents, log, pending, milestone: [25, 35, 50].includes(age),
     careYears: run.careYears + (run.focus.family > 0 ? 1 : 0),
     finished: age >= 65 && !pending && ![25, 35, 50].includes(age)
@@ -319,6 +354,11 @@ export function choose(run, option, random = Math.random) {
   let assetStrategy = option.setStrategy || run.assetStrategy || 'deposit'
   let job = run.job || null
   let emigrated = run.emigrated || false
+  let streetCount = run.streetCount || 0
+  let streetOpportunities = run.streetOpportunities || 0
+  let isPoliticalLeader = run.isPoliticalLeader || false
+  let metLove = run.metLove || false
+  let metBestFriend = run.metBestFriend || false
   let log = [{ year: run.birth + run.age, text: option.label }, ...run.log]
   let traits = [...(run.traits || [])]
   let scheduledEvents = [...(run.scheduledEvents || [])]
@@ -329,6 +369,63 @@ export function choose(run, option, random = Math.random) {
   }
   if (option.investDelta) {
     investments = Math.max(0, round1(investments + option.investDelta))
+  }
+
+  // Track street protest choices (1989 / 2014 / 2019)
+  if (option.isStreetEvent) {
+    streetOpportunities += 1
+    if (option.streetProtest) {
+      streetCount += 1
+
+      // Chance to meet the love of your life or a lifelong best friend on the streets
+      if (!metLove && random() < 0.35) {
+        metLove = true
+        stats = applyDelta(stats, [0, 0, 1, 6, 8])
+        traits = [
+          ...traits,
+          {
+            id: 'street_love',
+            label: { 'zh-HK': '街頭相遇的摯愛', en: 'Love of your life' },
+            effectText: { 'zh-HK': '彼此扶持，長期提升精神空間與家庭連結', en: 'Lifelong partner boosting mental bandwidth & bond' },
+            annualDelta: [0, 0, 0.1, 0.5, 0.6],
+            expiresAge: null,
+          },
+        ]
+        log.unshift({ year: run.birth + run.age, text: t.metLoveLog, echo: true })
+      } else if (!metBestFriend && random() < 0.45) {
+        metBestFriend = true
+        stats = applyDelta(stats, [0, 2, 0, 5, 4])
+        traits = [
+          ...traits,
+          {
+            id: 'street_best_friend',
+            label: { 'zh-HK': '並肩同行的摯友', en: 'Lifelong best friend' },
+            effectText: { 'zh-HK': '人生路上多一位互相照應的摯友，提升心境與人脈', en: 'Trusted friend lifting mental resilience & career support' },
+            annualDelta: [0, 0.2, 0, 0.4, 0.2],
+            expiresAge: null,
+          },
+        ]
+        log.unshift({ year: run.birth + run.age, text: t.metBestFriendLog, echo: true })
+      }
+
+      // Become a political leader ONLY if you chose 上街 EVERY time up through 2019
+      if (run.region === 'hk' && run.birth + run.age === 2019 && streetCount === streetOpportunities) {
+        isPoliticalLeader = true
+        cash = round1(cash + 12)
+        stats = applyDelta(stats, [6, 8, 0, 4, 0])
+        traits = [
+          ...traits,
+          {
+            id: 'political_leader',
+            label: { 'zh-HK': '政治領袖（疫前高薪期）', en: 'Political leader (pre-COVID boost)' },
+            effectText: { 'zh-HK': '疫情前迎來短暫高薪與影響力，但二〇二〇國安法實施後面極高風險', en: 'Short-term salary & profile boost before COVID; high risk under 2020 NSL' },
+            annualDelta: [1.0, 0.5, 0, 0.2, 0],
+            expiresAge: run.age + 2,
+          },
+        ]
+        log.unshift({ year: run.birth + run.age, text: t.politicalLeaderRise, echo: true })
+      }
+    }
   }
 
   // Civil servant risk when joining street protests (1989 / 2014 / 2019)
@@ -410,6 +507,7 @@ export function choose(run, option, random = Math.random) {
   }
   return recordLow({
     ...run, stats, owned, cash, investments, propertyValue, assetStrategy, job, emigrated,
+    streetCount, streetOpportunities, isPoliticalLeader, metLove, metBestFriend,
     traits, scheduledEvents, choicesHistory, log,
     careYears: run.careYears + (option.care && !run.focus.family ? 1 : 0),
     pending: null
