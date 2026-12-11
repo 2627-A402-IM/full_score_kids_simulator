@@ -95,6 +95,7 @@ export function newRun(region, birth, customOrigin = null, random = Math.random)
     region, ownBirth, birth, age: 0, stats, origin, originRevealed: false,
     education: 'secondary', job: null, emigrated: false,
     streetCount: 0, streetOpportunities: 0, isPoliticalLeader: false, inJailUntilAge: 0,
+    medicalLeaveUntilAge: 0, disabledRetired: false, burnoutCount: 0, endingType: null,
     metLove: false, metBestFriend: false,
     cash, investments: 0, propertyValue: 0, assetStrategy: 'deposit',
     traits: [], scheduledEvents: [], choicesHistory: [], triggeredEvents: [],
@@ -202,7 +203,13 @@ export function advance(run, random = Math.random) {
   let jobId = run.job || null
   let isPoliticalLeader = run.isPoliticalLeader || false
   let inJailUntilAge = run.inJailUntilAge || 0
+  let medicalLeaveUntilAge = run.medicalLeaveUntilAge || 0
+  let disabledRetired = run.disabledRetired || false
+  let burnoutCount = run.burnoutCount || 0
+  let endingType = run.endingType || null
+  let focus = { ...run.focus }
   const inJail = inJailUntilAge > 0 && age < inJailUntilAge
+  const onMedicalLeave = medicalLeaveUntilAge > 0 && age < medicalLeaveUntilAge
 
   if (isChild) {
     const cFocus = run.childFocus && childFocusKeys(run.birth).includes(run.childFocus) ? run.childFocus : 'play'
@@ -212,7 +219,8 @@ export function advance(run, random = Math.random) {
     }
   } else {
     for (const key of focusKeys) {
-      stats = applyDelta(stats, focusEffects[key].map(value => value * run.focus[key]))
+      const pts = (onMedicalLeave || disabledRetired) && key === 'grind' ? 0 : focus[key]
+      stats = applyDelta(stats, focusEffects[key].map(value => value * pts))
     }
   }
   if (run.origin) {
@@ -235,15 +243,18 @@ export function advance(run, random = Math.random) {
 
     if (inJail) {
       stats = applyDelta(stats, [0, 0, -0.5, -0.8, 0])
+    } else if (onMedicalLeave) {
+      // Forced medical leave: no salary, slow physical/mental recovery
+      stats = applyDelta(stats, [-0.5, -0.5, 3.5, 2.5, 0])
     } else if (age >= 18) {
       // Annual liquid cash income & expenses once working (age >= 18)
       const job = getJobById(jobId)
       const leaderBonus = isPoliticalLeader ? 2.8 : 0
-      const baseSal = (job ? job.baseSalary + (education === 'university' ? job.uniSalaryBonus : 0) : 1.5) + leaderBonus
+      const baseSal = ((job ? job.baseSalary + (education === 'university' ? job.uniSalaryBonus : 0) : 1.5) + leaderBonus) * (disabledRetired ? 0.45 : 1)
       const eraScale = Math.max(0.45, metrics.wageIndex.value / 65)
-      const grossIncome = baseSal * eraScale * (0.75 + stats[1] / 140 + run.focus.grind * 0.14)
+      const grossIncome = baseSal * eraScale * (0.75 + stats[1] / 140 + focus.grind * 0.14)
       const livingDrain = grossIncome * Math.min(0.92, (effectiveRent + metrics.filial.value + 25) / 100)
-      const saveBoost = run.focus.save * 0.6
+      const saveBoost = focus.save * 0.6
       cash = Math.max(0, round1(cash + grossIncome - livingDrain + saveBoost))
     }
 
@@ -260,6 +271,65 @@ export function advance(run, random = Math.random) {
     if (run.owned && propertyValue > 0) {
       const propGrowth = CRASH_YEARS.includes(year) ? -0.1 : 0.045
       propertyValue = Math.max(10, round1(propertyValue * (1 + propGrowth)))
+    }
+  }
+
+  // Severe childhood/youth burnout consequence (higher vulnerability in 2000 cohort)
+  if (age >= 9 && age <= 18) {
+    const threshold = run.birth === 2000 ? 22 : 12
+    if (stats[3] <= threshold) {
+      const risk = run.birth === 2000
+        ? Math.min(0.75, 0.28 + (threshold - stats[3]) * 0.04)
+        : Math.min(0.35, 0.12 + (threshold - stats[3]) * 0.025)
+      if (random() < risk) {
+        endingType = 'youth_crisis'
+        log.unshift({ year, text: t.youthCrisisLog, echo: true })
+        return recordLow({
+          ...run, age, stats, education, job: jobId, isPoliticalLeader, inJailUntilAge,
+          medicalLeaveUntilAge, disabledRetired, burnoutCount, endingType, focus,
+          cash, investments, propertyValue,
+          traits, scheduledEvents, triggeredEvents, log, pending: null, milestone: false,
+          finished: true
+        })
+      }
+    }
+  }
+
+  // Adult severe burnout consequence: forced to stop working due to health/mental breakdown
+  if (age >= 19 && !onMedicalLeave && !inJail && (stats[2] <= 20 || stats[3] <= 15)) {
+    burnoutCount += 1
+    medicalLeaveUntilAge = age + 2
+    cash = Math.max(0, round1(cash - 6))
+    stats = applyDelta(stats, [-4, -3, 8, 6, 0])
+    // Shift energy out of grind into rest during forced recovery
+    if (focus.grind > 0) {
+      focus = { ...focus, rest: Math.min(3, focus.rest + focus.grind), grind: 0 }
+    }
+    if (burnoutCount >= 2 && !disabledRetired) {
+      disabledRetired = true
+      traits = [
+        ...traits,
+        {
+          id: 'chronic_burnout',
+          label: { 'zh-HK': '長期過勞・無法全職工作', en: 'Chronic burnout (reduced capacity)' },
+          effectText: { 'zh-HK': '身體留下長期勞損，無法再拼命加班，收入上限大幅下降', en: 'Lasting health toll—cannot work overtime; income reduced' },
+          annualDelta: [-0.5, -0.3, -0.2, 0, 0],
+          expiresAge: null,
+        },
+      ]
+      log.unshift({ year, text: t.adultBurnoutChronic, echo: true })
+    } else {
+      traits = [
+        ...traits.filter(tr => tr.id !== 'medical_leave'),
+        {
+          id: 'medical_leave',
+          label: { 'zh-HK': '過勞被迫停工休養', en: 'Forced medical leave' },
+          effectText: { 'zh-HK': '因身心亮紅燈須停工兩年休養，期間沒有薪水並需支付醫療費', en: 'Forced off work for 2 yrs with medical bills and no salary' },
+          annualDelta: [-0.3, -0.2, 1.5, 1.0, 0],
+          expiresAge: age + 2,
+        },
+      ]
+      log.unshift({ year, text: t.adultBurnoutStop, echo: true })
     }
   }
 
@@ -300,13 +370,13 @@ export function advance(run, random = Math.random) {
     }
   }
 
-  if (!isChild && random() * 100 > Math.min(96, metrics.security.value + stats[1] / 5 + mods.securityBonus)) {
+  if (!isChild && !onMedicalLeave && !inJail && random() * 100 > Math.min(96, metrics.security.value + stats[1] / 5 + mods.securityBonus)) {
     stats = applyDelta(stats, [-3, -1, 0, -1, 0])
     cash = Math.max(0, round1(cash - 1.5))
     log.unshift({ year, text: t.jobLoss })
   }
   if (age === 18) {
-    const uniChance = Math.max(5, Math.min(95, metrics.university.value * (0.7 + stats[1] / 100) + run.focus.study * 4 + mods.uniBonus))
+    const uniChance = Math.max(5, Math.min(95, metrics.university.value * (0.7 + stats[1] / 100) + focus.study * 4 + mods.uniBonus))
     const admitted = random() * 100 < uniChance
     stats = applyDelta(stats, admitted ? [-3, 5, 0, -2, 0] : [1, -1, 0, -2, 0])
     log.unshift({ year, text: admitted ? t.admitted : t.notAdmitted })
@@ -357,9 +427,10 @@ export function advance(run, random = Math.random) {
 
   return recordLow({
     ...run, age, stats, education, job: jobId, isPoliticalLeader, inJailUntilAge,
+    medicalLeaveUntilAge, disabledRetired, burnoutCount, endingType, focus,
     cash, investments, propertyValue,
     traits, scheduledEvents, triggeredEvents, log, pending, milestone: [25, 35, 50].includes(age),
-    careYears: run.careYears + (run.focus.family > 0 ? 1 : 0),
+    careYears: run.careYears + (focus.family > 0 ? 1 : 0),
     finished: age >= 65 && !pending && ![25, 35, 50].includes(age)
   })
 }

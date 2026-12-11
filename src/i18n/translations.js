@@ -163,7 +163,20 @@ export const t = {
   child_play: { 'zh-HK': '輕鬆玩樂', en: 'Play & enjoy childhood' },
   child_play_desc: { 'zh-HK': '守住身心健康與快樂童年，與家人關係融洽。', en: 'Protects health, mental space, and family warmth.' },
   child_help: { 'zh-HK': '幫補家計', en: 'Help support the household' },
-  child_help_desc: { 'zh-HK': '1965 年代限定：放學幫屋企穿膠花或做家務，添少許家用與家庭感情。', en: '1965 cohort only: help with home piecework/chores to ease household strain.' }
+  child_help_desc: { 'zh-HK': '1965 年代限定：放學幫屋企穿膠花或做家務，添少許家用與家庭感情。', en: '1965 cohort only: help with home piecework/chores to ease household strain.' },
+  youthCrisisLog: { 'zh-HK': '長期的學業與情緒過載，讓年輕的生命在尚未走完青春前戛然而止。', en: 'Sustained academic and emotional overload cut a young life tragically short.' },
+  youthCrisisEyebrow: { 'zh-HK': '過早停駐的人生', en: 'A LIFE CUT SHORT' },
+  youthCrisisTitle: { 'zh-HK': '停留在這一年', en: 'Stopped at this year' },
+  youthCrisisLead: { 'zh-HK': '當持續的壓力、比較與孤立超出孩子能承受的精神負荷，代價並不只是成績表上的一個數字。', en: 'When sustained pressure, comparison, and isolation exceed what a young person can bear, the cost is far more than a grade.' },
+  youthCrisisStatsTitle: { 'zh-HK': '現實中的關鍵數字（香港大學賽馬會防止自殺研究中心 CSRP）', en: 'Key Figures & Rates (HKU CSRP)' },
+  youthCrisisStatsBody: { 'zh-HK': '根據香港大學賽馬會防止自殺研究中心（CSRP）初步數字，香港 15 歲以下兒童自殺率由 2024 年的每十萬人 0.9 宗（6 宗）急升至 2025 年的每十萬人 2.9 宗（15 宗已知個案），創 2016 年以來新高。', en: 'According to the Hong Kong Jockey Club Centre for Suicide Research and Prevention (CSRP) at HKU, the preliminary suicide rate for children under 15 rose to 2.9 per 100,000 residents in 2025 (15 known cases), up from 0.9 per 100,000 in 2024 (6 cases)—the highest rate for that age group since 2016.' },
+  youthCrisisHelplineTitle: { 'zh-HK': '如果你或身邊的人正在承受沉重情緒壓力，請不要獨自面對：', en: 'If you or someone you know is struggling with overwhelming pressure, support is available:' },
+  youthCrisisHelplineHK: { 'zh-HK': '香港 24 小時求助熱線：撒瑪利亞防止自殺會 2389 2222 · 賽馬會青少年情緒健康網上支援「Open 噏」WhatsApp/SMS 9101 2012 · 醫管局精神健康專線 2466 7350', en: 'Hong Kong 24-hr support: The Samaritan Befrienders HK 2389 2222 · Open Up Youth Support (WhatsApp/SMS) 9101 2012 · Hospital Authority Mental Health Direct 2466 7350' },
+  youthCrisisHelplineCN: { 'zh-HK': '中國內地心理援助熱線：全國統一心理援助熱線 12356 · 北京心理危機研究與干預中心 010-82951332', en: 'Mainland China support: National Psychological Assistance Hotline 12356 · Beijing Suicide Research & Prevention Center 010-82951332' },
+  adultBurnoutStop: { 'zh-HK': '長期過勞令你的身心徹底亮起紅燈——醫生勒令你停工兩年休養，期間停薪並需動用 6 萬流動資產支付醫療開支。', en: 'Severe burnout pushed your health past the breaking point—doctors ordered 2 years off work with no salary and 60k in medical costs.' },
+  adultBurnoutChronic: { 'zh-HK': '反覆過勞令身體留下長期勞損，你再也無法承擔高強度加班，往後收入上限大幅下降。', en: 'Repeated burnout left lasting health damage—you can no longer work overtime, permanently lowering your earning capacity.' },
+  medicalLeaveBadge: { 'zh-HK': '過勞停工休養', en: 'Medical leave' },
+  grindDisabledHint: { 'zh-HK': '因健康狀況，目前無法拼命加班。', en: 'Overtime is disabled due to your health condition.' }
 }
 
 export const shocks = [

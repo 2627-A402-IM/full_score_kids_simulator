@@ -99,6 +99,30 @@ function App() {
         <button className="primary wide" onClick={begin}>{label('start')} <ArrowRight size={18}/></button>
         {saved && !saved.finished && <button className="text-button" onClick={() => { setRun(saved); setPlaying(false) }}>{label('resume')} →</button>}
       </section>
+    </main> : run.finished && run.endingType === 'youth_crisis' ? <main className="report-page">
+      <p className="eyebrow">{label('youthCrisisEyebrow')} / {label(run.region)}</p>
+      <h1>{run.birth} — {run.birth + run.age} ({run.age} {label('age')})</h1>
+      <p className="lead">{label('youthCrisisLead')}</p>
+      {originLine && <p className="report-origin-line">{originLine}</p>}
+      <section className="crisis-box">
+        <p className="eyebrow">{label('youthCrisisStatsTitle')}</p>
+        <div className="crisis-figures">
+          <div><span>2024</span><strong>0.9</strong><small>/ 100,000 (6 cases)</small></div>
+          <div><span>2025</span><strong>2.9</strong><small>/ 100,000 (15 cases)</small></div>
+        </div>
+        <p>{label('youthCrisisStatsBody')}</p>
+        <div className="crisis-links">
+          <a href="https://csrp.hku.hk/" target="_blank" rel="noreferrer">HKU CSRP ↗</a>
+          <a href="https://hongkongfp.com/2026/09/11/suicide-rate-among-children-under-15-tripled-last-year-as-reseachers-urge-schools-and-media-to-do-better/" target="_blank" rel="noreferrer">HKFP (2026) ↗</a>
+          <a href="https://www.scmp.com/news/hong-kong/health-environment/article/3370055/60-hong-kongs-suspected-student-suicides-involved-children-aged-15-or-below" target="_blank" rel="noreferrer">SCMP ↗</a>
+        </div>
+      </section>
+      <section className="helpline-box">
+        <p className="eyebrow">{label('youthCrisisHelplineTitle')}</p>
+        <p>{label('youthCrisisHelplineHK')}</p>
+        <p>{label('youthCrisisHelplineCN')}</p>
+      </section>
+      <div className="actions"><button className="primary" onClick={() => { setRun(null); setPlaying(false) }}><RotateCcw size={16}/> {label('restart')}</button></div>
     </main> : run.finished ? <main className="report-page">
       <p className="eyebrow">{label('report')} / {label(run.region)}</p><h1>{run.birth} — {run.birth + 65}</h1><p className="lead">{label('reportIntro')}</p>
       <div className="report-portrait">
@@ -173,7 +197,14 @@ function App() {
             </div>
           </section>
         ) : (
-          <section className="panel stats"><div className="section-title"><h2>{label('focus')}</h2><span>01</span></div><p className="hint">{label('focusHelp')}</p><div className="focus-list">{focusKeys.map(key => <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{run.focus[key]}</strong><button aria-label={`${label(key)} +`} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>)}</div></section>
+          <section className="panel stats">
+            <div className="section-title"><h2>{label('focus')}</h2><span>01</span></div>
+            <p className="hint">{(run.disabledRetired || (run.medicalLeaveUntilAge > 0 && run.age < run.medicalLeaveUntilAge)) ? label('grindDisabledHint') : label('focusHelp')}</p>
+            <div className="focus-list">{focusKeys.map(key => {
+              const grindBlocked = key === 'grind' && (run.disabledRetired || (run.medicalLeaveUntilAge > 0 && run.age < run.medicalLeaveUntilAge))
+              return <div className="focus-row" key={key}><span>{label(key)}</span><div><button aria-label={`${label(key)} -`} onClick={() => changeFocus(key, -1)}><Minus size={14}/></button><strong>{grindBlocked ? 0 : run.focus[key]}</strong><button aria-label={`${label(key)} +`} disabled={grindBlocked} onClick={() => changeFocus(key, 1)}><Plus size={14}/></button></div></div>
+            })}</div>
+          </section>
         )}
         <section className="panel timeline"><div className="section-title"><h2>{label('timeline')}</h2><span>02</span></div>{run.log.length ? run.log.map((entry, index) => <div className={`log-entry ${entry.echo ? 'is-echo' : ''}`} key={index}><time>{entry.year}</time><p>{entry.echo && <span className="echo-pill">{label('echoTag')}</span>}{text(entry.text)}</p></div>) : <p className="hint">{label('timelineEmpty')}</p>}</section>
       </div><aside>
@@ -188,7 +219,7 @@ function App() {
           onUpskill={() => setRun(current => spendCashToUpskill(current))}
         />
         <OriginPanel run={run} label={label} text={text} />
-        <section className="panel stat-panel"><div className="section-title"><h2>{lang === 'zh-HK' ? '生活狀態' : 'Life indicators'}</h2><span>03</span></div>{statKeys.map((key, index) => <div className="stat" key={key}><div><span>{label(key)}</span><b>{Math.round(run.stats[index])}</b></div><div className="bar"><i style={{ width: `${run.stats[index]}%` }}/></div></div>)}<p className="hint">{label('bandwidth')}</p></section>
+        <section className="panel stat-panel"><div className="section-title"><h2>{lang === 'zh-HK' ? '生活狀態' : 'Life indicators'}</h2><span>03</span></div>{statKeys.map((key, index) => <div className="stat" key={key}><div><span>{label(key)}</span><b>{Math.round(run.stats[index])}</b></div><div className={`bar ${(index === 2 || index === 3) && run.stats[index] <= 28 ? 'bar-warn' : ''}`}><i style={{ width: `${run.stats[index]}%` }}/></div></div>)}<p className="hint">{label('bandwidth')}</p></section>
         <section className="panel data-panel"><div className="section-title"><h2>{label('context')}</h2><span>04</span></div><p className="hint">{text(eraData.note)}</p><div className="metrics">{Object.entries(currentMetrics).filter(([key]) => !['wageIndex', 'priceIndex'].includes(key)).map(([key, metric]) => <div key={key} title={`${metric.source} · ${metric.confidence}`}><span>{label(key)}</span><strong>{metric.value}{metric.unit}</strong></div>)}</div><p className="hint">{label('estimate')} · {label('source')}: {run.region === 'hk' ? <><a href="https://www.censtatd.gov.hk/en/" target="_blank" rel="noreferrer">C&amp;SD</a> / <a href="https://www.rvd.gov.hk/en/publications/" target="_blank" rel="noreferrer">RVD</a> / <a href="https://www.hkma.gov.hk/" target="_blank" rel="noreferrer">HKMA</a></> : <><a href="https://www.stats.gov.cn/english/" target="_blank" rel="noreferrer">NBS</a> / <a href="https://www.pbc.gov.cn/en/" target="_blank" rel="noreferrer">PBOC</a> / <a href="https://en.moe.gov.cn/" target="_blank" rel="noreferrer">MOE</a></>}</p><p className="hint">{label('officialReference')}: <a href={eraData[run.region].officialReference.source} target="_blank" rel="noreferrer">{text(eraData[run.region].officialReference.label)} · {eraData[run.region].officialReference.value.toLocaleString(lang)}</a></p><Sparkline region={run.region} label={label}/></section>
         <p className="hint">{label('saved')}</p>
       </aside></div>

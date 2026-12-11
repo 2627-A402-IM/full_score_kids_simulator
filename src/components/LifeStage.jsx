@@ -94,6 +94,9 @@ export function LifeStage({ run, lang, label, text }) {
           {run.inJailUntilAge > 0 && run.age < run.inJailUntilAge && (
             <span className="badge badge-shock">{label('jailedBadge')}</span>
           )}
+          {run.medicalLeaveUntilAge > 0 && run.age < run.medicalLeaveUntilAge && (
+            <span className="badge badge-shock">{label('medicalLeaveBadge')}</span>
+          )}
         </div>
       </div>
 
